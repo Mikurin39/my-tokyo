@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Okaeri Trip</title><meta property="og:site_name" content="Okaeri Trip">
+<meta name="description" content="How Okaeri Trip handles your booking details and how we measure visits to this site.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tour.css">
+<style>
+  .policy{max-width:720px;margin:0 auto;padding:48px 24px 72px}
+  .policy h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,40px);line-height:1.2;color:var(--navy)}
+  .policy .upd{color:var(--muted);font-size:14px;margin-top:8px}
+  .policy h2{font-size:19px;font-weight:700;color:var(--navy);margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+  .policy p,.policy li{font-size:16px;line-height:1.8;margin-top:12px}
+  .policy ul{padding-left:1.2em}
+  .policy li{margin-top:6px}
+  .policy a{text-decoration:underline;text-underline-offset:2px}
+  html[lang=ja] .policy,html[lang=zh-Hant] .policy{line-break:strict}
+  html[lang=ko] .policy{word-break:keep-all}
+  @media(max-width:600px){.policy{padding:32px 16px 56px}}
+</style>
+<script src="js/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="./" class="logo" data-keep-lang><img src="img/logo.png" alt="Okaeri Trip" width="601" height="120"></a>
+    <nav class="top-nav">
+      <a href="./#tours" data-keep-lang data-i18n="nav.tours">Tours</a>
+      <span id="langSlot"></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="policy"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="./" data-keep-lang>Okaeri Trip</a> · <a href="mailto:mytokyo39@gmail.com">mytokyo39@gmail.com</a> · <a href="https://www.instagram.com/mytokyo39/" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n-strings.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+(function(){
+var MAIL = '<a href="mailto:mytokyo39@gmail.com">mytokyo39@gmail.com</a>';
+var GA_OPTOUT = '<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">';
+var MAPS = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+var P = {
+en: {title: "Privacy", desc: "How Okaeri Trip handles your booking details and how we measure visits to this site.", upd: "Last updated: November 29, 2026", body:
+'<p>Okaeri Trip runs small-group tours in Tokyo. This page explains what we learn about you when you use this site, and why.</p>' +
+'<h2>When you book or send a request</h2>' +
+'<p>We receive what you write in the form. For a booking that is your name, email address, number of guests, date and time, and, if you add them, your WhatsApp number and notes. A custom or photo tour request can also include your country, languages, interests, places you want to see, budget and reference links. We use this only to arrange your tour and to contact you about it.</p>' +
+'<p>It reaches us by email, and bookings for our fixed-price tours are also added to our Google Calendar. We don\'t sell it or use it for advertising. You can ask us to delete it at any time.</p>' +
+'<h2>Payments</h2>' +
+'<p>Payments are handled by Stripe. To take the payment, we pass Stripe your email address and the booking details (tour, date, time, number of guests). Your card number goes straight to Stripe; we never see or store it.</p>' +
+'<h2>How we measure visits</h2>' +
+'<p>To see which pages and tours people look at and where the site is hard to use, we use two tools. Both use cookies (small files your browser keeps for a site).</p>' +
+'<ul><li><b>Google Analytics</b> counts visits and records which pages you open, how far you scroll and which links or buttons you click.</li>' +
+'<li><b>Microsoft Clarity</b> shows us where people click and scroll, as heat maps and short replays of visits. What you type into forms, the booking box and the trip quiz are hidden from it.</li></ul>' +
+'<p>These tools also see general information such as your device, browser, approximate location (city or country) and the page that sent you here. We never send them your name, email address, anything you type into a form, or your answers in the trip quiz (only that a quiz button was pressed). If your device is set to a European time zone, neither tool runs on this site. We don\'t use them for advertising.</p>' +
+'<p>To stop Google Analytics, use Google\'s ' + GA_OPTOUT + 'opt-out add-on</a>. To stop both tools, use a browser extension that blocks trackers. The site works the same either way.</p>' +
+'<h2>Other services our pages load</h2>' +
+'<p>Like most websites, some pages load content from other services, which then receive your IP address:</p>' +
+'<ul><li>Google Fonts, for the lettering on every page</li><li>open.er-api.com, for the exchange rate on tour pages</li><li>' + MAPS + ' map tiles and the unpkg.com map library, for the maps in the spot guide</li><li>Google Maps, when a map of a place is shown (Google may set its own cookies)</li></ul>' +
+'<h2>Stored in your browser</h2>' +
+'<p>Some things are saved only on your own device and are not sent to us: your language, the latest exchange rate, and, if you use the spot guide, your trip plan, favourites and quiz answers (including birth year and gender). Clearing your browser data removes them.</p>' +
+'<h2>Questions or deletion</h2>' +
+'<p>To ask what we hold about you, or to have it deleted, email ' + MAIL + '.</p>'},
+ja: {title: "プライバシーについて", desc: "Okaeri Trip が予約の情報をどう扱うか、サイトのアクセスをどう測っているかの説明です。", upd: "最終更新：2026年11月29日", body:
+'<p>Okaeri Trip は、東京で少人数のツアーをしています。このページでは、サイトを使ったときに私たちが受け取る情報と、その使い道を説明します。</p>' +
+'<h2>予約やリクエストを送ったとき</h2>' +
+'<p>フォームに書いた内容を受け取ります。予約では、お名前、メールアドレス、人数、日時と、入力があれば WhatsApp の番号とメモです。カスタムツアーや写真ツアーのリクエストでは、国、話す言語、興味のあること、行きたい場所、予算、参考のリンクも含まれることがあります。使うのはツアーの手配と、その連絡のためだけです。</p>' +
+'<p>内容はメールで届きます。決まった値段のツアーの予約は、Google カレンダーにも入ります。売ったり、広告に使ったりはしません。消してほしいときは、いつでも言ってください。</p>' +
+'<h2>お支払い</h2>' +
+'<p>お支払いは Stripe で行います。支払いのために、メールアドレスと予約の内容（ツアー、日時、人数）を Stripe に渡します。カード番号は Stripe に直接送られるので、私たちが見たり保存したりすることはありません。</p>' +
+'<h2>アクセスの測り方</h2>' +
+'<p>どのページやツアーが見られているか、どこが使いにくいかを知るために、2つのツールを使っています。どちらも Cookie（ブラウザがサイトごとに保存する小さな記録）を使います。</p>' +
+'<ul><li><b>Google アナリティクス</b>：訪問の数を数え、開いたページ、どこまでスクロールしたか、どのリンクやボタンを押したかを記録します。</li>' +
+'<li><b>Microsoft Clarity</b>：よく押される場所を色で表した図（ヒートマップ）や、閲覧の様子を録画のように再生したものを見せてくれます。フォームに入力した文字、予約欄、旅の診断は隠れるようにしています。</li></ul>' +
+'<p>これらのツールには、端末やブラウザの種類、おおよその場所（市や国）、どのページから来たかといった一般的な情報も届きます。お名前、メールアドレス、フォームに入力した内容、旅の診断の答えは送りません（診断はボタンが押されたことだけを数えます）。端末がヨーロッパの時間帯に設定されている場合は、どちらも動きません。広告には使いません。</p>' +
+'<p>Google アナリティクスは、Google の' + GA_OPTOUT + 'オプトアウト アドオン</a>（計測を止める拡張機能）で止められます。両方とも止めたいときは、トラッカーをブロックするブラウザの拡張機能を使ってください。止めてもサイトはそのまま使えます。</p>' +
+'<h2>ページが読み込むほかのサービス</h2>' +
+'<p>多くのサイトと同じように、一部のページはほかのサービスから内容を読み込みます。そのとき、相手にはお使いの IP アドレスが届きます。</p>' +
+'<ul><li>Google Fonts：全ページの文字の表示</li><li>open.er-api.com：ツアーページの為替レート</li><li>' + MAPS + ' の地図と unpkg.com の地図の部品：スポット案内の地図</li><li>Google マップ：場所の地図を出すとき（Google が独自の Cookie を使うことがあります）</li></ul>' +
+'<h2>ブラウザに保存するもの</h2>' +
+'<p>次のものは、お使いの端末にだけ保存し、私たちには送られません。選んだ言語、最新の為替レート、スポット案内を使った場合は旅のプラン、お気に入り、診断の答え（生まれ年や性別を含みます）です。ブラウザのデータを消すと消えます。</p>' +
+'<h2>問い合わせ・削除</h2>' +
+'<p>私たちが持っている情報を知りたいときや、消してほしいときは、' + MAIL + ' までメールしてください。</p>'},
+fr: {title: "Confidentialité", desc: "Comment Okaeri Trip traite vos informations de réservation et mesure les visites du site.", upd: "Dernière mise à jour : 29 novembre 2026", body:
+'<p>Okaeri Trip organise des circuits en petit groupe à Tokyo. Cette page explique ce que nous apprenons sur vous quand vous utilisez ce site, et pourquoi.</p>' +
+'<h2>Quand vous réservez ou envoyez une demande</h2>' +
+'<p>Nous recevons ce que vous écrivez dans le formulaire. Pour une réservation : votre nom, votre adresse e-mail, le nombre de participants, la date et l\'heure, et, si vous les ajoutez, votre numéro WhatsApp et vos remarques. Une demande de circuit sur mesure ou de séance photo peut aussi indiquer votre pays, vos langues, vos centres d\'intérêt, les lieux souhaités, votre budget et des liens de référence. Nous les utilisons uniquement pour organiser votre circuit et vous contacter à ce sujet.</p>' +
+'<p>Ces informations nous arrivent par e-mail, et les réservations des circuits à prix fixe sont aussi ajoutées à notre agenda Google. Nous ne les vendons pas et ne les utilisons pas pour de la publicité. Vous pouvez nous demander de les supprimer à tout moment.</p>' +
+'<h2>Paiements</h2>' +
+'<p>Les paiements passent par Stripe. Pour encaisser le paiement, nous transmettons à Stripe votre adresse e-mail et les détails de la réservation (circuit, date, heure, nombre de participants). Votre numéro de carte est envoyé directement à Stripe : nous ne le voyons jamais et ne le conservons pas.</p>' +
+'<h2>Comment nous mesurons la fréquentation</h2>' +
+'<p>Pour savoir quelles pages et quels circuits intéressent les gens, et où le site est difficile à utiliser, nous utilisons deux outils. Tous deux utilisent des cookies (petits fichiers que votre navigateur garde pour un site).</p>' +
+'<ul><li><b>Google Analytics</b> compte les visites et enregistre les pages ouvertes, jusqu\'où vous faites défiler et les liens ou boutons sur lesquels vous cliquez.</li>' +
+'<li><b>Microsoft Clarity</b> nous montre où les gens cliquent et font défiler, sous forme de cartes de chaleur et de courtes rediffusions des visites. Ce que vous saisissez dans les formulaires, le module de réservation et le quiz de voyage lui sont masqués.</li></ul>' +
+'<p>Ces outils reçoivent aussi des informations générales : type d\'appareil et de navigateur, localisation approximative (ville ou pays) et la page d\'où vous venez. Nous ne leur envoyons jamais votre nom, votre e-mail, ce que vous saisissez dans un formulaire, ni vos réponses au quiz de voyage (seulement le fait qu\'un bouton du quiz a été touché). Si votre appareil est réglé sur un fuseau horaire européen, aucun des deux ne fonctionne sur ce site. Nous ne les utilisons pas pour de la publicité.</p>' +
+'<p>Pour bloquer Google Analytics, utilisez le ' + GA_OPTOUT + 'module de désactivation</a> de Google. Pour bloquer les deux outils, utilisez une extension de navigateur qui bloque les traceurs. Le site fonctionne de la même façon.</p>' +
+'<h2>Autres services chargés par nos pages</h2>' +
+'<p>Comme la plupart des sites, certaines pages chargent du contenu depuis d\'autres services, qui reçoivent alors votre adresse IP :</p>' +
+'<ul><li>Google Fonts, pour les polices de toutes les pages</li><li>open.er-api.com, pour le taux de change sur les pages des circuits</li><li>les tuiles de carte ' + MAPS + ' et la bibliothèque de cartes unpkg.com, pour les cartes du guide des lieux</li><li>Google Maps, quand la carte d\'un lieu s\'affiche (Google peut déposer ses propres cookies)</li></ul>' +
+'<h2>Ce qui est enregistré dans votre navigateur</h2>' +
+'<p>Certaines informations sont enregistrées uniquement sur votre appareil et ne nous sont pas envoyées : votre langue, le dernier taux de change et, si vous utilisez le guide des lieux, votre programme, vos favoris et vos réponses au quiz (y compris l\'année de naissance et le genre). Effacer les données de votre navigateur les supprime.</p>' +
+'<h2>Questions ou suppression</h2>' +
+'<p>Pour savoir ce que nous avons à votre sujet, ou pour le faire supprimer, écrivez à ' + MAIL + '.</p>'},
+"zh-Hant": {title: "隱私權說明", desc: "Okaeri Trip 如何處理您的預約資料，以及如何統計本網站的瀏覽情形。", upd: "最後更新：2026年11月29日", body:
+'<p>Okaeri Trip 在東京經營小團旅遊。這一頁說明您使用本網站時，我們會收到哪些資料，以及用途。</p>' +
+'<h2>預約或送出需求時</h2>' +
+'<p>我們會收到您在表單填寫的內容。預約時包括姓名、電子郵件、人數、日期與時間，以及您選填的 WhatsApp 號碼和備註。客製行程或拍照行程的需求，還可能包括國家、使用語言、興趣、想去的地方、預算和參考連結。這些資料只用來安排行程和與您聯絡。</p>' +
+'<p>資料會以電子郵件寄給我們，固定價格行程的預約也會加進我們的 Google 日曆。我們不會販售，也不會用於廣告。您隨時可以請我們刪除。</p>' +
+'<h2>付款</h2>' +
+'<p>付款由 Stripe 處理。為了收款，我們會把您的電子郵件和預約內容（行程、日期、時間、人數）交給 Stripe。您的卡號會直接送到 Stripe，我們看不到也不會保存。</p>' +
+'<h2>我們如何統計瀏覽</h2>' +
+'<p>為了知道大家在看哪些頁面和行程、哪裡不好用，我們使用兩個工具。兩者都會使用 Cookie（瀏覽器為每個網站保存的小檔案）。</p>' +
+'<ul><li><b>Google Analytics</b>：計算瀏覽次數，並記錄您開了哪些頁面、捲動到哪裡、點了哪些連結或按鈕。</li>' +
+'<li><b>Microsoft Clarity</b>：用熱點圖和簡短的瀏覽重播，讓我們看到大家點了哪裡、捲動到哪裡。您在表單輸入的文字、預約區塊和旅行測驗都會被遮蔽。</li></ul>' +
+'<p>這些工具也會收到一般資訊，例如裝置和瀏覽器類型、大概的位置（城市或國家），以及您從哪個頁面過來。我們不會把您的姓名、電子郵件、表單內容或旅行測驗的答案傳給它們（只會記錄測驗按鈕被按了）。如果您的裝置設定為歐洲時區，這兩個工具都不會在本網站運作。我們不會用它們來投放廣告。</p>' +
+'<p>想停止 Google Analytics，可以使用 Google 的' + GA_OPTOUT + '停用外掛程式</a>。想兩個都停止，請使用能封鎖追蹤器的瀏覽器擴充功能。停止後網站一樣可以正常使用。</p>' +
+'<h2>頁面會載入的其他服務</h2>' +
+'<p>和大多數網站一樣，部分頁面會從其他服務載入內容，對方會因此收到您的 IP 位址：</p>' +
+'<ul><li>Google Fonts：所有頁面的字型</li><li>open.er-api.com：行程頁面的匯率</li><li>' + MAPS + ' 地圖圖磚和 unpkg.com 的地圖程式：景點指南的地圖</li><li>Google 地圖：顯示地點地圖時（Google 可能會使用自己的 Cookie）</li></ul>' +
+'<h2>存在您瀏覽器裡的資料</h2>' +
+'<p>以下資料只存在您的裝置上，不會傳給我們：您選的語言、最新匯率，以及使用景點指南時的行程、收藏和測驗答案（包括出生年份和性別）。清除瀏覽器資料就會刪除。</p>' +
+'<h2>查詢或刪除</h2>' +
+'<p>想知道我們有您哪些資料，或希望刪除，請寄信到 ' + MAIL + '。</p>'},
+ko: {title: "개인정보 안내", desc: "Okaeri Trip이 예약 정보를 어떻게 다루는지, 사이트 방문을 어떻게 측정하는지 안내합니다.", upd: "최종 업데이트: 2026년 11월 29일", body:
+'<p>Okaeri Trip은 도쿄에서 소규모 투어를 운영해요. 이 페이지에서는 사이트를 이용할 때 저희가 받는 정보와 그 용도를 설명해요.</p>' +
+'<h2>예약이나 요청을 보낼 때</h2>' +
+'<p>양식에 적으신 내용을 받아요. 예약은 이름, 이메일 주소, 인원, 날짜와 시간, 그리고 입력하셨다면 WhatsApp 번호와 메모예요. 맞춤 투어나 사진 투어 요청에는 국가, 사용 언어, 관심사, 가고 싶은 곳, 예산, 참고 링크가 들어갈 수도 있어요. 투어 준비와 관련 연락에만 사용해요.</p>' +
+'<p>내용은 이메일로 받고, 정가 투어 예약은 Google 캘린더에도 들어가요. 판매하거나 광고에 쓰지 않아요. 언제든 삭제를 요청하실 수 있어요.</p>' +
+'<h2>결제</h2>' +
+'<p>결제는 Stripe에서 처리해요. 결제를 위해 이메일 주소와 예약 내용(투어, 날짜, 시간, 인원)을 Stripe에 전달해요. 카드 번호는 Stripe로 바로 전달되기 때문에 저희가 보거나 저장하지 않아요.</p>' +
+'<h2>방문을 측정하는 방법</h2>' +
+'<p>어떤 페이지와 투어를 많이 보는지, 어디가 불편한지 알기 위해 두 가지 도구를 써요. 둘 다 쿠키(브라우저가 사이트별로 저장하는 작은 파일)를 사용해요.</p>' +
+'<ul><li><b>Google Analytics</b>: 방문 수를 세고, 연 페이지, 스크롤한 위치, 누른 링크나 버튼을 기록해요.</li>' +
+'<li><b>Microsoft Clarity</b>: 어디를 클릭하고 어디까지 스크롤했는지 히트맵과 짧은 방문 재생으로 보여 줘요. 양식에 입력한 글자, 예약 칸, 여행 테스트는 가려져요.</li></ul>' +
+'<p>이 도구들은 기기와 브라우저 종류, 대략적인 위치(도시나 국가), 어느 페이지에서 왔는지 같은 일반 정보도 받아요. 이름, 이메일, 양식에 입력한 내용, 여행 테스트의 답은 보내지 않아요(테스트는 버튼을 눌렀다는 사실만 세요). 기기가 유럽 시간대로 설정되어 있으면 두 도구 모두 이 사이트에서 작동하지 않아요. 광고에는 쓰지 않아요.</p>' +
+'<p>Google Analytics는 Google의 ' + GA_OPTOUT + '차단 부가기능</a>으로 멈출 수 있어요. 둘 다 멈추려면 추적기를 차단하는 브라우저 확장 프로그램을 쓰세요. 멈춰도 사이트는 똑같이 쓸 수 있어요.</p>' +
+'<h2>페이지가 불러오는 다른 서비스</h2>' +
+'<p>대부분의 사이트처럼 일부 페이지는 다른 서비스에서 내용을 불러와요. 이때 상대방은 사용하시는 IP 주소를 받아요.</p>' +
+'<ul><li>Google Fonts: 모든 페이지의 글꼴</li><li>open.er-api.com: 투어 페이지의 환율</li><li>' + MAPS + ' 지도 타일과 unpkg.com 지도 라이브러리: 스폿 안내의 지도</li><li>Google 지도: 장소 지도를 보여 줄 때(Google이 자체 쿠키를 쓸 수 있어요)</li></ul>' +
+'<h2>브라우저에 저장하는 것</h2>' +
+'<p>다음 정보는 사용하시는 기기에만 저장되고 저희에게는 보내지지 않아요. 고르신 언어, 최근 환율, 그리고 스폿 안내를 쓰셨다면 여행 계획, 즐겨찾기, 테스트 답(출생 연도와 성별 포함)이에요. 브라우저 데이터를 지우면 사라져요.</p>' +
+'<h2>문의·삭제</h2>' +
+'<p>저희가 가진 정보를 확인하거나 삭제를 원하시면 ' + MAIL + '로 메일 주세요.</p>'}
+};
+var I = window.I18N, c = P[I.lang] || P.en;
+I.head({title: c.title + " | Okaeri Trip", desc: c.desc, path: "privacy.html"});
+document.getElementById("main").innerHTML = '<h1>' + c.title + '</h1><p class="upd">' + c.upd + '</p>' + c.body;
+document.getElementById("langSlot").innerHTML = I.selector();
+I.apply();
+document.querySelectorAll("a[data-keep-lang]").forEach(function(a){ a.setAttribute("href", I.keepLang(a.getAttribute("href"))); });
+})();
+</script>
+</body>
+</html>

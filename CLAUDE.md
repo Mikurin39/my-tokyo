@@ -73,3 +73,4 @@ python3 tools/build_blog.py
 - そのあと commit・push し、GitHub の Settings > Pages で Custom domain を入れて Enforce HTTPS をオンにする。ドメイン側の DNS は GitHub Pages の案内どおりに設定する。
 - Search Console に新しいドメインを登録し、`sitemap.xml` を送る。
 - ツアーページを足したら `tools/build_blog.py` の `PAGES_LASTMOD` を更新して再ビルドする（サイトマップに入る）。
+- アクセス解析は `js/analytics.js`（GA4 と Microsoft Clarity）。新しいページを足したら `<head>` に `<script src="js/analytics.js"></script>`（async なし）を入れる。個人の情報が出る場所には `data-clarity-mask="true"` を付ける。何を計測しているかを変えたら `privacy.html`（5言語）も直す。

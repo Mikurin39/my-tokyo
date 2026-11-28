@@ -166,6 +166,7 @@ function dialog(view, title){
     document.body.appendChild(page);
   }
   page.dataset.view = view;
+  if(view === "wizard") page.setAttribute("data-clarity-mask", "true"); else page.removeAttribute("data-clarity-mask");   // quiz answers (birth year, gender…) stay out of the visit recordings
   page.querySelector("h2").textContent = title;
   return page;
 }
@@ -225,7 +226,7 @@ function renderSpot(id){
         <h4 id="rvh">${X("reviews")}</h4>
         ${reviews || `<p class="rv-empty">${X("rvEmpty")}</p>`}
         <button type="button" class="btn small ghost" data-act="rv">${X("rvWrite")}</button>
-        <form class="rv-form" hidden>
+        <form class="rv-form" data-clarity-mask="true" hidden>
           <div><label for="rvName">${X("rvName")}</label><input id="rvName" maxlength="40" autocomplete="nickname"></div>
           <div><label for="rvText">${X("rvText")}</label><textarea id="rvText" maxlength="1200" required></textarea></div>
           <small>${esc(X("rvHelp", {email: CONTACT}))}</small>

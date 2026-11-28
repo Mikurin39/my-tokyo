@@ -35,7 +35,7 @@ DEFAULT = "en"
 
 UI = {
     "en": {
-        "blog": "Blog", "blog_title": "Okaeri Trip Blog — Places I Love in Tokyo",
+        "privacy": "Privacy", "blog": "Blog", "blog_title": "Okaeri Trip Blog — Places I Love in Tokyo",
         "blog_desc": "Restaurants, cafés and parks in Tokyo, visited and written up by a local guide.",
         "blog_lead": "Restaurants, cafés and parks I actually go to. Real photos, honest notes.",
         "home": "Home", "tours": "Tours", "book": "Book a Tour", "lang": "Language",
@@ -47,7 +47,7 @@ UI = {
         "from_blog": "Blog", "more": "Read the blog",
     },
     "ja": {
-        "blog": "ブログ", "blog_title": "Okaeri Trip ブログ｜東京の好きなお店と場所",
+        "privacy": "プライバシー", "blog": "ブログ", "blog_title": "Okaeri Trip ブログ｜東京の好きなお店と場所",
         "blog_desc": "東京在住のガイドが実際に行ったレストラン・カフェ・公園を紹介します。",
         "blog_lead": "自分で行って、よかったお店や場所だけを書いています。写真も全部自分で撮ったものです。",
         "home": "ホーム", "tours": "ツアー", "book": "ツアーを予約", "lang": "言語",
@@ -59,7 +59,7 @@ UI = {
         "from_blog": "ブログ", "more": "ブログを読む",
     },
     "ko": {
-        "blog": "블로그", "blog_title": "Okaeri Trip 블로그 — 도쿄에서 좋아하는 곳들",
+        "privacy": "개인정보", "blog": "블로그", "blog_title": "Okaeri Trip 블로그 — 도쿄에서 좋아하는 곳들",
         "blog_desc": "도쿄 현지 가이드가 직접 다녀온 레스토랑, 카페, 공원을 소개합니다.",
         "blog_lead": "제가 직접 가 보고 좋았던 곳만 씁니다. 사진도 모두 직접 찍었어요.",
         "home": "홈", "tours": "투어", "book": "투어 예약", "lang": "언어",
@@ -71,7 +71,7 @@ UI = {
         "from_blog": "블로그", "more": "블로그 보기",
     },
     "zh-Hant": {
-        "blog": "部落格", "blog_title": "Okaeri Trip 部落格｜我喜歡的東京好店與景點",
+        "privacy": "隱私權", "blog": "部落格", "blog_title": "Okaeri Trip 部落格｜我喜歡的東京好店與景點",
         "blog_desc": "東京在地導遊親自造訪的餐廳、咖啡廳與公園。",
         "blog_lead": "只寫我自己去過、真心喜歡的地方。照片也都是我親手拍的。",
         "home": "首頁", "tours": "行程", "book": "預約行程", "lang": "語言",
@@ -83,7 +83,7 @@ UI = {
         "from_blog": "部落格", "more": "閱讀部落格",
     },
     "fr": {
-        "blog": "Blog", "blog_title": "Blog Okaeri Trip — Mes adresses préférées à Tokyo",
+        "privacy": "Confidentialité", "blog": "Blog", "blog_title": "Blog Okaeri Trip — Mes adresses préférées à Tokyo",
         "blog_desc": "Restaurants, cafés et parcs de Tokyo, testés et racontés par quelqu'un qui y vit.",
         "blog_lead": "Uniquement des endroits où je vais vraiment. Vraies photos, avis sincères.",
         "home": "Accueil", "tours": "Visites", "book": "Réserver une visite", "lang": "Langue",
@@ -401,6 +401,7 @@ def head(lang, title, desc, canonical, alternates, og_image, og_type, jsonld, de
 <link href="https://fonts.googleapis.com/css2?{fams}&display=swap" rel="stylesheet">
 <script type="application/ld+json">{ld}</script>
 <style>:root{{--cjk:{cjk};--cjk-serif:{cjk_serif}}}{CSS}</style>
+<script src="{SITE}/js/analytics.js"></script>
 </head>
 <body>
 """
@@ -435,7 +436,7 @@ def footer(lang, depth):
     return f"""<footer>
   <div class="wrap">
     <span>© {date.today().year} Okaeri Trip · Tokyo, Japan</span>
-    <span><a href="{home}">okaeritrip.com</a> · <a href="https://www.instagram.com/mytokyo39/" target="_blank" rel="noopener">Instagram</a></span>
+    <span><a href="{home}">okaeritrip.com</a> · <a href="https://www.instagram.com/mytokyo39/" target="_blank" rel="noopener">Instagram</a> · <a href="{home}privacy.html{'' if lang == 'en' else '?lang=' + lang}">{UI[lang]['privacy']}</a></span>
   </div>
 </footer>
 <script>try{{localStorage.setItem('mytokyo_lang','{lang}')}}catch(e){{}}</script>
@@ -624,7 +625,7 @@ def update_home(posts):
     path.write_text(text, encoding="utf-8")
 
 
-PAGES_LASTMOD = "2026-11-24"   # change when the home page or tour pages change
+PAGES_LASTMOD = "2026-11-29"   # change when the home page or tour pages change
 
 
 def tour_keys():
@@ -652,6 +653,7 @@ def write_sitemap(posts):
     page("", max([PAGES_LASTMOD] + [p['date'] for p in posts]), "1.0")
     for k in tour_keys():
         page(f"tour.html?t={k}", PAGES_LASTMOD, "0.8")
+    page("privacy.html", PAGES_LASTMOD, "0.2")
 
     def group(loc_fn, lastmod):
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{LANGS[l]["html"]}" href="{loc_fn(l)}"/>' for l in LANGS)

@@ -90,11 +90,11 @@ $("#main").innerHTML = `
       <section><h2>${t("tour.info")}</h2><ul class="info">${X.info.map(i => `<li>${esc(i)}</li>`).join("")}
         ${isBook ? `<li>${t("tour.cancel")}</li>` : ""}</ul></section>
       <section><h2>${t("tour.faq")}</h2><div class="faq">${X.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
-      ${isBook ? "" : `<section id="request" class="req-sec"><h2>${t("tour.sendRequest")}</h2><div id="reqBox"></div></section>`}
+      ${isBook ? "" : `<section id="request" class="req-sec"><h2>${t("tour.sendRequest")}</h2><div id="reqBox" data-clarity-mask="true"></div></section>`}
       <section><h2>${t("tour.reviews")}</h2><p class="muted">${t("tour.noReviews")}</p>
         <a class="btn ghost small" href="mailto:${esc(CFG.CONTACT_EMAIL)}?subject=${encodeURIComponent("Review: " + X.name)}">${t("tour.writeReview")}</a></section>
     </div>
-    <aside class="book-col" id="bookBox" aria-label="${esc(t("tour.bookingBox"))}"></aside>
+    <aside class="book-col" id="bookBox" data-clarity-mask="true" aria-label="${esc(t("tour.bookingBox"))}"></aside>
   </div>
 </div>
 <section class="more-tours"><div class="wrap"><h2>${t("tour.otherTours")}</h2>
@@ -208,7 +208,7 @@ function wire(){
   box.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => { B.view = new Date(B.view.getFullYear(), B.view.getMonth() + +b.dataset.m, 1); renderBox(`[data-m="${b.dataset.m}"]`); }));
   box.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => { B.date = b.dataset.d; if(T.slots && T.slots.length > 1) B.time = ""; renderBox(`[data-d="${B.date}"]`); }));
   box.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { B.time = b.dataset.s; renderBox(`[data-s="${B.time}"]`); }));
-  const n = $("#bNext"); if(n) n.addEventListener("click", () => { B.step = 2; renderBox("#bName"); });
+  const n = $("#bNext"); if(n) n.addEventListener("click", () => { window.okTrack && okTrack("begin_booking", {tour: tk, guests: B.guests, value: unit(B.guests) * B.guests, currency: "JPY"}); B.step = 2; renderBox("#bName"); });
   const bk = $("#bBack"); if(bk) bk.addEventListener("click", () => { B.step = 1; renderBox("#bNext"); });
   const f = $("#bForm"); if(f) f.addEventListener("submit", send);
 }
@@ -216,6 +216,7 @@ async function send(e){
   e.preventDefault();
   const v = id => $("#"+id).value.trim(), msg = $("#bMsg");
   const payload = {key: tk, lang: I.lang, ageOk: !T.minAge || !!($("#bAge") && $("#bAge").checked), tour: X.name + " [" + tk + "]", date: B.date, time: B.time, hours: T.hours, name: v("bName"), email: v("bEmail"), guests: String(B.guests), phone: v("bPhone"), notes: [v("bNotes"), I.lang !== "en" ? "site language: " + I.lang : ""].filter(Boolean).join(" | "), price: yen(unit(B.guests)) + " × " + B.guests + " = " + yen(unit(B.guests) * B.guests)};
+  window.okTrack && okTrack("booking_send", {tour: tk, guests: B.guests, value: unit(B.guests) * B.guests, currency: "JPY", method: CFG.GAS_URL ? "online" : "email"});
   if(CFG.GAS_URL){
     const btn = $("#bSend"); btn.disabled = true;
     try{
@@ -260,6 +261,7 @@ fetch("img/rank/credits.json").then(r => r.json()).then(c => {
   }).filter(Boolean).join(" · ") + ". Wikimedia Commons. Images resized or cropped.";
 }).catch(() => {});
 
+if(window.okTrack && !/[?&](paid|canceled)=/.test(location.search)) okTrack("view_tour", {tour: tk, known: known ? "yes" : "no"});
 renderBox();
 if(!isBook) window.MTRequest.mount($("#reqBox"), tk);
 loadRate().then(() => { if(B.step === 1 && !done) renderBox(); else paintBar(); });
@@ -267,7 +269,7 @@ loadRate().then(() => { if(B.step === 1 && !done) renderBox(); else paintBar(); 
 async function backFromStripe(){
   const q = new URLSearchParams(location.search), paid = q.get("paid"), canceled = q.get("canceled");
   if(!CFG.GAS_URL || !(paid || canceled)) return false;
-  const clean = () => history.replaceState(null, "", location.pathname + "?t=" + tk + (I.lang !== "en" ? "&lang=" + I.lang : ""));
+  const clean = () => { history.replaceState(null, "", location.pathname + "?t=" + tk + (I.lang !== "en" ? "&lang=" + I.lang : "")); window.okStart && okStart(); };
   const box = $("#bookBox");
   done = true;   // keep the calendar from drawing over this while we check
   box.innerHTML = `<div class="bcard"><p class="muted" role="status">${t("tour.checking")}</p></div>`;
@@ -285,7 +287,8 @@ async function backFromStripe(){
     }
   }
   const b = j.booking;
-  if(j.paid) clean();   // keep ?paid= in the address until it is confirmed, so a reload can check again
+  if(j.paid){ clean(); let first = true; try{ first = !localStorage.getItem("ok_paid_" + paid.slice(-16)); localStorage.setItem("ok_paid_" + paid.slice(-16), "1"); }catch(e){}
+    if(first && b && window.okTrack) okTrack("purchase", {value: b.total, currency: "JPY", tour: tk, items: [{item_id: tk, item_name: X.name, price: Math.round(b.total / (+b.guests || 1)), quantity: +b.guests || 1}]}); }   // keep ?paid= in the address until it is confirmed, so a reload can check again
   box.innerHTML = j.paid && b
     ? `<div class="bcard" role="status"><h3>${t("tour.paidTitle")}</h3><p class="sum"><b>${esc(X.name)}</b><br>${esc(b.date)}, ${esc(b.time)}<br>${guestsTxt(b.guests)} · ${yen(b.total)}</p><p>${esc(t("tour.paidOk", {email: b.email}))}</p></div>`
     : `<div class="bcard" role="status"><p>${esc(t("tour.paidWait", {email: CFG.CONTACT_EMAIL}))}</p></div>`;
