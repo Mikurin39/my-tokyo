@@ -131,7 +131,7 @@ const tokyoISO = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Tokyo"}
 const today = new Date(tokyoISO + "T00:00");
 const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + CFG.MAX_ADVANCE_DAYS);
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const B = {guests: Math.min(2, T.max || 2), date: "", time: T.slots ? (T.slots.length === 1 ? T.slots[0] : "") : "", view: new Date(today.getFullYear(), today.getMonth(), 1), step: 1, busy: {}};
+const B = {guests: Math.min(2, T.max || 2), date: "", time: T.slots ? (T.slots.length === 1 ? T.slots[0] : "") : "", view: new Date(today.getFullYear(), today.getMonth(), 1), step: 1, busy: {}, pay: false};
 const guestsTxt = n => String(n) === "1" ? t("tour.guest1") : t("tour.guestsN", {n});
 const unit = n => (T.small && T.small[n]) || T.price;   // small groups (1-3) pay more per person
 const locale = {en:"en-US", ja:"ja-JP", fr:"fr-FR", "zh-Hant":"zh-TW", ko:"ko-KR"}[I.lang] || "en-US";
@@ -182,8 +182,8 @@ function renderBox(focusSel){
         return `<button type="button" class="slot" data-s="${s}" aria-pressed="${B.time===s}" ${busy||!B.date?"disabled":""}>${s}</button>`; }).join("")}</div>
       ${!B.date ? `<p class="small muted">${t("tour.pickDateFirst")}</p>` : ""}
       <div class="total"><span>${t("tour.total")}</span><b>${yen(total)}</b>${usd ? `<small>≈ ${usdText(total)}</small>` : ""}</div>
-      <button type="button" class="btn wide" id="bNext" ${B.date && B.time ? "" : "disabled"}>${t("tour.requestBooking")}</button>
-      <p class="small muted">${t("tour.payNote")}</p></div>`;
+      <button type="button" class="btn wide" id="bNext" ${B.date && B.time ? "" : "disabled"}>${t(B.pay ? "tour.next" : "tour.requestBooking")}</button>
+      <p class="small muted">${t(B.pay ? "tour.payNoteNow" : "tour.payNote")}</p></div>`;
   } else {
     const d = new Date(B.date + "T00:00");
     box.innerHTML = `<div class="bcard"><button type="button" class="back" id="bBack">${ICON.left}${t("ui.back")}</button>
@@ -194,9 +194,9 @@ function renderBox(focusSel){
         <label>${t("form.phone")}<input id="bPhone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></label>
         <label>${t("form.notes")}<textarea id="bNotes" rows="3"></textarea></label>
         ${T.minAge ? `<label class="chk"><input type="checkbox" id="bAge" required> ${t("form.ageConfirm", {n: T.minAge})}</label>` : ""}
-        <button class="btn wide" type="submit" id="bSend">${t("tour.sendBookingRequest")}</button>
+        <button class="btn wide" type="submit" id="bSend">${t(B.pay ? "tour.toPayment" : "tour.sendBookingRequest")}</button>
         <div id="bMsg" class="msg" role="status"></div>
-        <p class="small muted">${t("tour.payNote")}</p>
+        <p class="small muted">${t(B.pay ? "tour.payNoteNow" : "tour.payNote")}</p>
       </form></div>`;
   }
   wire(); paintBar();
@@ -215,12 +215,13 @@ function wire(){
 async function send(e){
   e.preventDefault();
   const v = id => $("#"+id).value.trim(), msg = $("#bMsg");
-  const payload = {tour: X.name + " [" + tk + "]", date: B.date, time: B.time, hours: T.hours, name: v("bName"), email: v("bEmail"), guests: String(B.guests), phone: v("bPhone"), notes: [v("bNotes"), I.lang !== "en" ? "site language: " + I.lang : ""].filter(Boolean).join(" | "), price: yen(unit(B.guests)) + " × " + B.guests + " = " + yen(unit(B.guests) * B.guests)};
+  const payload = {key: tk, lang: I.lang, ageOk: !T.minAge || !!($("#bAge") && $("#bAge").checked), tour: X.name + " [" + tk + "]", date: B.date, time: B.time, hours: T.hours, name: v("bName"), email: v("bEmail"), guests: String(B.guests), phone: v("bPhone"), notes: [v("bNotes"), I.lang !== "en" ? "site language: " + I.lang : ""].filter(Boolean).join(" | "), price: yen(unit(B.guests)) + " × " + B.guests + " = " + yen(unit(B.guests) * B.guests)};
   if(CFG.GAS_URL){
     const btn = $("#bSend"); btn.disabled = true;
     try{
       const r = await fetch(CFG.GAS_URL, {method:"POST", body: JSON.stringify(payload)}); const j = await r.json();
-      if(!j.ok) throw new Error(j.error || "error");
+      if(!j.ok){ msg.className = "msg err"; msg.textContent = /taken/.test(j.error || "") ? t("tour.slotTaken") : /waiting for payment/.test(j.error || "") ? t("tour.holdLimit") : t("tour.sentErr", {email: CFG.CONTACT_EMAIL}); btn.disabled = false; return; }
+      if(j.url){ msg.className = "msg ok"; msg.textContent = t("tour.redirecting"); location.href = j.url; return; }   // Stripe の支払いページへ
       msg.className = "msg ok"; msg.textContent = t("tour.sentOk", {email: payload.email});
     }catch(err){ msg.className = "msg err"; msg.textContent = t("tour.sentErr", {email: CFG.CONTACT_EMAIL}); }
     btn.disabled = false;
@@ -234,13 +235,14 @@ function paintBar(){
   $("#mbarPrice").textContent = isBook ? t("tour.from", {price: yen(T.price)}) : t("tour.priceOnRequest");
   $("#mbarUsd").textContent = isBook && usd ? "≈ " + usdText(T.price) : "";
 }
+let done = false;
 async function loadBusy(){
   if(!CFG.GAS_URL || !isBook) return;
   try{
-    const r = await fetch(`${CFG.GAS_URL}?action=availability&from=${iso(today)}&to=${iso(maxDate)}`); const j = await r.json();
+    const r = await fetch(`${CFG.GAS_URL}?action=availability&from=${iso(today)}&to=${iso(maxDate)}`); const j = await r.json(); B.pay = !!j.pay;
     (j.busy || []).forEach(b => { B.busy[b.date] = B.busy[b.date] || {times:[], fullDay:false}; if(b.fullDay) B.busy[b.date].fullDay = true; if(b.time) B.busy[b.date].times.push(b.time); });
     if(B.date && B.busy[B.date] && (B.busy[B.date].fullDay || B.busy[B.date].times.includes(B.time))){ B.date = ""; if(B.step === 2) B.step = 1; }
-    if(B.step === 1) renderBox();
+    if(B.step === 1 && !done) renderBox();
   }catch(e){}
 }
 
@@ -260,6 +262,39 @@ fetch("img/rank/credits.json").then(r => r.json()).then(c => {
 
 renderBox();
 if(!isBook) window.MTRequest.mount($("#reqBox"), tk);
-loadRate().then(() => { if(B.step === 1) renderBox(); else paintBar(); });
-loadBusy();
+loadRate().then(() => { if(B.step === 1 && !done) renderBox(); else paintBar(); });
+/* back from Stripe: ?paid=<session> confirms the booking, ?canceled=<booking id> frees the held slot */
+async function backFromStripe(){
+  const q = new URLSearchParams(location.search), paid = q.get("paid"), canceled = q.get("canceled");
+  if(!CFG.GAS_URL || !(paid || canceled)) return false;
+  const clean = () => history.replaceState(null, "", location.pathname + "?t=" + tk + (I.lang !== "en" ? "&lang=" + I.lang : ""));
+  const box = $("#bookBox");
+  done = true;   // keep the calendar from drawing over this while we check
+  box.innerHTML = `<div class="bcard"><p class="muted" role="status">${t("tour.checking")}</p></div>`;
+  let j = {};
+  if(canceled){
+    try{ j = await (await fetch(`${CFG.GAS_URL}?action=release&booking=${encodeURIComponent(canceled)}`)).json(); }catch(e){}
+    if(!j.paid){
+      done = false; if(j.ok) clean();
+      return j.ok ? t("tour.payCanceled") : t("tour.sentErr", {email: CFG.CONTACT_EMAIL});
+    }
+  } else {
+    for(let i = 0; i < 3 && !j.paid; i++){   // the card can take a few seconds to settle
+      try{ j = await (await fetch(`${CFG.GAS_URL}?action=confirm&session_id=${encodeURIComponent(paid)}`)).json(); }catch(e){}
+      if(!j.paid) await new Promise(r => setTimeout(r, 2500));
+    }
+  }
+  const b = j.booking;
+  if(j.paid) clean();   // keep ?paid= in the address until it is confirmed, so a reload can check again
+  box.innerHTML = j.paid && b
+    ? `<div class="bcard" role="status"><h3>${t("tour.paidTitle")}</h3><p class="sum"><b>${esc(X.name)}</b><br>${esc(b.date)}, ${esc(b.time)}<br>${guestsTxt(b.guests)} · ${yen(b.total)}</p><p>${esc(t("tour.paidOk", {email: b.email}))}</p></div>`
+    : `<div class="bcard" role="status"><p>${esc(t("tour.paidWait", {email: CFG.CONTACT_EMAIL}))}</p></div>`;
+  box.scrollIntoView({block: "start"});
+  return true;
+}
+backFromStripe().then(r => {
+  loadBusy().then(() => {
+    if(typeof r === "string"){ renderBox(); const m = document.createElement("p"); m.className = "msg err"; m.setAttribute("role", "status"); m.textContent = r; $("#bookBox .bcard").prepend(m); $("#bookBox").scrollIntoView({block: "start"}); }
+  });
+});
 })();

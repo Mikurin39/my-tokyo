@@ -62,6 +62,7 @@ python3 tools/build_blog.py
 記事の修正・削除も同じ流れ（JSON を直す／消す → ビルド → 確認 → OK → push）。写真を消すときは `blog/img/<slug>/` も消す。
 
 ## ほかの注意
+- ツアーの値段を変えるときは `js/tours.js` と `gas/Code.gs` の `TOURS` の両方を直す（Stripe で請求するのは Code.gs の値段）。手順は `gas/SETUP.md`。
 - このリポジトリの中身はすべてサイトとして公開される（`posts/*.json`、`tools/`、この CLAUDE.md も URL で見える）。個人情報・下書きの愚痴・秘密を書かない。
 - `google5c51e649bc627534.html` は Search Console の所有権確認ファイル。消さない。
 - トップページ `index.html` の `<!--BLOG-…-->` マーカーの間はビルドが書き換える。手で編集しない。
