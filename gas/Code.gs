@@ -369,7 +369,7 @@ function sendGuest(bk, paid) {
       (paid ? "Paid:   " + yen(bk.paid) + " by card\n\n" : "Price:  " + yen(bk.unit) + " × " + bk.guests + " = " + yen(bk.total) + "\n\n") +
       "Meeting point: " + TOURS[bk.key].meeting + "\n\n" +
       (paid ? "" : "Payment: we'll send you a secure credit-card payment link shortly — your reservation is confirmed once payment is completed.\n") +
-      "Cancellation: free until 7 days before the tour, 50% from 6 days to 1 day before, 100% on the tour day or if you don't come.\n" +
+      "Cancellation: free until 24 hours before the tour starts, 100% within 24 hours of the start or if you don't come.\n" +
       "To cancel or change, just reply to this email.\n\n" +
       "See you in Tokyo!\nMikuri — Okaeri Trip\n" +
       ownerEmail(),
