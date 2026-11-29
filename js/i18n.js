@@ -65,3 +65,21 @@
   }
   window.I18N = {get lang(){ return lang; }, t, tr, apply, set, selector, keepLang, head, LANGS};
 })();
+
+/* 紹介リンク（?ref=CODE）を覚えておく。30日間、予約フォームの「紹介コード」に自動で入る */
+(function(){
+  var KEY = "okaeri_ref", DAYS = 30;
+  function clean(s){ s = String(s || "").trim().toUpperCase(); return /^[A-Z0-9_-]{2,20}$/.test(s) ? s : ""; }
+  try{
+    var code = clean(new URLSearchParams(location.search).get("ref"));
+    if(code) localStorage.setItem(KEY, JSON.stringify({code: code, t: Date.now()}));
+  }catch(e){}
+  window.okRef = {
+    clean: clean,
+    get: function(){
+      try{ var o = JSON.parse(localStorage.getItem(KEY) || "null");
+        if(o && o.code && Date.now() - o.t < DAYS * 864e5) return clean(o.code); }catch(e){}
+      return "";
+    }
+  };
+})();

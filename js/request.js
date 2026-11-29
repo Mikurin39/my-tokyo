@@ -41,6 +41,7 @@ function html(key){
     </div>
     <label>${t("h.42")}<select id="rBudget"><option value="Not sure yet">${t("h.31")}</option><option value="Under ¥10,000">${t("h.43")}</option><option value="¥10,000 to ¥20,000">${t("h.44")}</option><option value="¥20,000 to ¥40,000">${t("h.45")}</option><option value="Over ¥40,000">${t("h.46")}</option></select></label>
     <label>${t("h.47")}<textarea id="rNotes" rows="3" placeholder="${t("h.89")}"></textarea></label>
+    <label>${t("form.ref")}<input id="rCode" maxlength="20" autocapitalize="characters" autocomplete="off" value="${window.okRef ? okRef.get() : ""}"></label>
     <button class="btn wide" type="submit" id="reqBtn">${t("h.48")}</button>
     <div id="reqMsg" class="msg" role="status"></div>
     <p class="small muted">${photo ? t("req.notePhoto") : t("tour.replyIn2")}</p>
@@ -75,7 +76,7 @@ async function send(ev, key){
     photo ? `Photos: ${picked("rShot")}` : `Interests: ${picked("rWhat")}`,
     photo ? `Reference images: ${v("rRef") || "-"}` : null,
     `Places: ${v("rPlaces") || "-"}`, `Languages: ${v("rLang")}`, `People: ${v("rGuests")}`, `Budget per person: ${v("rBudget")}`,
-    `Notes: ${v("rNotes") || "-"}`, I.lang !== "en" ? `Site language: ${I.lang}` : null
+    `Notes: ${v("rNotes") || "-"}`, (c => c ? `Referral code: ${c}` : null)(window.okRef ? okRef.clean(v("rCode")) : v("rCode").toUpperCase()), I.lang !== "en" ? `Site language: ${I.lang}` : null
   ].filter(Boolean);
   const btn = $("#reqBtn");
   if(CFG.GAS_URL){

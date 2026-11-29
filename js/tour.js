@@ -193,6 +193,7 @@ function renderBox(focusSel){
         <label>${t("form.email")} *<input id="bEmail" type="email" required autocomplete="email"></label>
         <label>${t("form.phone")}<input id="bPhone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000"></label>
         <label>${t("form.notes")}<textarea id="bNotes" rows="3"></textarea></label>
+        <label>${t("form.ref")}<input id="bCode" maxlength="20" autocapitalize="characters" autocomplete="off" value="${esc(window.okRef ? okRef.get() : "")}"></label>
         ${T.minAge ? `<label class="chk"><input type="checkbox" id="bAge" required> ${t("form.ageConfirm", {n: T.minAge})}</label>` : ""}
         <button class="btn wide" type="submit" id="bSend">${t(B.pay ? "tour.toPayment" : "tour.sendBookingRequest")}</button>
         <div id="bMsg" class="msg" role="status"></div>
@@ -215,7 +216,8 @@ function wire(){
 async function send(e){
   e.preventDefault();
   const v = id => $("#"+id).value.trim(), msg = $("#bMsg");
-  const payload = {key: tk, lang: I.lang, ageOk: !T.minAge || !!($("#bAge") && $("#bAge").checked), tour: X.name + " [" + tk + "]", date: B.date, time: B.time, hours: T.hours, name: v("bName"), email: v("bEmail"), guests: String(B.guests), phone: v("bPhone"), notes: [v("bNotes"), I.lang !== "en" ? "site language: " + I.lang : ""].filter(Boolean).join(" | "), price: yen(unit(B.guests)) + " × " + B.guests + " = " + yen(unit(B.guests) * B.guests)};
+  const refNote = c => { c = window.okRef ? okRef.clean(c) : String(c || "").trim().toUpperCase(); return c ? "referral code: " + c : ""; };
+  const payload = {key: tk, lang: I.lang, ageOk: !T.minAge || !!($("#bAge") && $("#bAge").checked), tour: X.name + " [" + tk + "]", date: B.date, time: B.time, hours: T.hours, name: v("bName"), email: v("bEmail"), guests: String(B.guests), phone: v("bPhone"), notes: [v("bNotes"), refNote(v("bCode")), I.lang !== "en" ? "site language: " + I.lang : ""].filter(Boolean).join(" | "), price: yen(unit(B.guests)) + " × " + B.guests + " = " + yen(unit(B.guests) * B.guests)};
   window.okTrack && okTrack("booking_send", {tour: tk, guests: B.guests, value: unit(B.guests) * B.guests, currency: "JPY", method: CFG.GAS_URL ? "online" : "email"});
   if(CFG.GAS_URL){
     const btn = $("#bSend"); btn.disabled = true;
