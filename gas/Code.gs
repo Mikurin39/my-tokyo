@@ -30,7 +30,7 @@ const HOLD_TAG = "⏳ Waiting for payment";
 /* 値段・開始時刻はサイトの js/tours.js と同じにする（変えたら両方直して、Apps Script を新バージョンで公開し直す）。
    お客さんの画面から来た金額は使わず、必ずここで計算する。 */
 const TOURS = {
-  izakaya:   { name: "Shinjuku Night Izakaya & Golden Gai Crawl", price: 15000, small: { 1: 22000 }, max: 12, hours: 3, slots: ["19:00"], minAge: 20,
+  izakaya:   { name: "Shinjuku Night Izakaya & Golden Gai Crawl", price: 15000, small: { 1: 22000 }, max: 12, hours: 3, slots: ["18:00"], minAge: 20,
                meeting: "Omoide Yokocho, near Shinjuku Station West Exit. We'll send the exact spot with a photo by email before the tour." },
   shibuya:   { name: "Shibuya Crossing & Yokocho Bar Hop", price: 12800, small: { 1: 30000, 2: 17500, 3: 13500 }, max: 10, hours: 3.2, slots: ["17:30"], minAge: 20,
                meeting: "In front of the \"Myth of Tomorrow\" mural, in the indoor passage between JR Shibuya Station and Shibuya Mark City." },
