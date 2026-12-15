@@ -436,7 +436,7 @@ def footer(lang, depth):
     return f"""<footer>
   <div class="wrap">
     <span>© {date.today().year} Okaeri Trip · Tokyo, Japan</span>
-    <span><a href="{home}">okaeritrip.com</a> · <a href="https://www.instagram.com/mytokyo39/" target="_blank" rel="noopener">Instagram</a> · <a href="{home}privacy.html{'' if lang == 'en' else '?lang=' + lang}">{UI[lang]['privacy']}</a></span>
+    <span><a href="{home}">okaeritrip.com</a> · <a href="https://www.instagram.com/okaeritrip/" target="_blank" rel="noopener">Instagram</a> · <a href="{home}privacy.html{'' if lang == 'en' else '?lang=' + lang}">{UI[lang]['privacy']}</a></span>
   </div>
 </footer>
 <script>try{{localStorage.setItem('mytokyo_lang','{lang}')}}catch(e){{}}</script>
