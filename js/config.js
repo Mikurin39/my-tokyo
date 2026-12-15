@@ -3,7 +3,7 @@
 window.CONFIG = {
   SITE_URL: "https://okaeritrip.com",   // tools/set_domain.py changes this when the site moves to its own domain
   GAS_URL: "",
-  CONTACT_EMAIL: "mytokyo39@gmail.com",
+  CONTACT_EMAIL: "japan@okaeritrip.com",
   INSTAGRAM_URL: "https://www.instagram.com/mytokyo39/",
   MAX_ADVANCE_DAYS: 90
 };

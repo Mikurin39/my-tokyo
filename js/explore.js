@@ -5,7 +5,7 @@
 "use strict";
 const DATA = window.SPOTS || {genres:[], spots:{}};
 const S = DATA.spots;
-const CONTACT = (window.CONFIG && window.CONFIG.CONTACT_EMAIL) || "mytokyo39@gmail.com";
+const CONTACT = (window.CONFIG && window.CONFIG.CONTACT_EMAIL) || "japan@okaeritrip.com";
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {
