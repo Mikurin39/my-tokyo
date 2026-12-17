@@ -35,7 +35,7 @@ const TOURS = {
   shibuya:   { name: "Shibuya Crossing & Yokocho Bar Hop", price: 12800, small: { 1: 30000, 2: 17500, 3: 13500 }, max: 10, hours: 3.2, slots: ["17:30"], minAge: 20,
                meeting: "In front of the \"Myth of Tomorrow\" mural, in the indoor passage between JR Shibuya Station and Shibuya Mark City." },
   shimokita: { name: "Shimokitazawa Vintage, Curry & Bar Alley", price: 9800, max: 8, hours: 3, slots: ["16:30"], minAge: 20,
-               meeting: "Shimokitazawa Station, Central Exit." },
+               meeting: "Shimokitazawa Station, Odakyu Central Exit (not the Keio Central Exit)." },
   shrine:    { name: "Meiji Jingu Shrine & Senso-ji Temple Morning Tour", price: 9800, max: 10, hours: 4.2, slots: ["09:00"], minAge: 0,
                meeting: "JR Harajuku Station, West Exit." }
 };
