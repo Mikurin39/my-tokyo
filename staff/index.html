@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Okaeri Trip スタッフ用</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png">
+<style>
+  :root{--ink:#1d2733;--sub:#5b6673;--line:#dfe3e8;--red:#b3261e;--bg:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","BIZ UDPGothic",sans-serif}
+  header{border-bottom:1px solid var(--line);padding:14px 20px;font-weight:700}
+  main{max-width:620px;margin:0 auto;padding:24px 20px 72px}
+  h1{font-size:22px;line-height:1.45;margin:0 0 4px}
+  h2{font-size:17px;margin:36px 0 8px}
+  p{margin:0 0 12px}
+  .sub{color:var(--sub);font-size:15px}
+  .state{margin:16px 0 0;padding:12px 14px;border-left:4px solid var(--ink);background:#f4f6f8}
+  .state.bad{border-color:var(--red);background:#fdf1f0}
+  dl{margin:8px 0 0;border-top:1px solid var(--line)}
+  dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  dt{color:var(--sub);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+  button{font:inherit;font-weight:700;min-height:48px;padding:8px 16px;border:1px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+  button.main{background:var(--ink);color:#fff}
+  button.red{border-color:var(--red);color:var(--red)}
+  button.red.sure{background:var(--red);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  button:focus-visible,a:focus-visible{outline:3px solid #6aa0d8;outline-offset:2px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .row>span:last-child{display:flex;gap:8px;flex-wrap:wrap}
+  .stack button{display:block;width:100%;margin-top:10px}
+  .day{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;line-height:1.35;padding:10px 0;border-bottom:1px solid var(--line)}
+  .day button{min-height:52px;padding:5px 4px;line-height:1.35;border-color:#b9c1ca;font-weight:500}
+  .day button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+  .day>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .day small{display:block;font-size:14px;line-height:1.3;font-weight:500}
+  .day .sun{color:var(--red)}.day .sat{color:#245c9c}
+  .bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;margin-top:16px}
+  .bar button{width:100%}
+  #msg{position:sticky;top:0;z-index:2;margin:0 0 12px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:700}
+  #msg:empty{display:none}
+  #msg.bad{background:var(--red)}
+</style>
+</head>
+<body>
+<header>Okaeri Trip スタッフ用</header>
+<main><p id="msg" role="status"></p><div id="app"><p>読み込んでいます… / Loading…</p></div></main>
+<script src="../js/config.js"></script>
+<script>
+(() => {
+const q = new URLSearchParams(location.hash.slice(1)), P = {p: q.get("p") || "", b: q.get("b") || "", n: q.get("n") || "", k: q.get("k") || ""};
+const $ = s => document.querySelector(s), app = $("#app"), esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen = n => "¥" + Number(n).toLocaleString("ja-JP");
+const ERR = {link: "このリンクは使えません。メールか LINE で届いた、いちばん新しいリンクを開いてください。 / This link doesn't work. Please open the latest link we sent you.", gone: "この予約の記録は残っていません。", ended: "この予約は、もう変更できません。", full: "担当の人数がそろっています。変えるときは、先に「外す」を押してください。", person: "この人は「担当できる人」の表にいません。", notlate: "まだ24時間より前なので、全額返金になります。", early: "確認は、前日の朝10時からです。", "something went wrong": "うまくいきませんでした。ページを開き直しても直らないときは、Claude に知らせてください。 / Something went wrong. Please reload.", notyours: "この予約の担当ではないか、予約が終わっています。 / You're not assigned to this tour."};
+let busy = false;
+const say = (t, bad) => { $("#msg").textContent = t; $("#msg").className = bad ? "bad" : ""; };
+async function call(extra){
+  const r = await fetch(CONFIG.GAS_URL || CONFIG.STAFF_GAS_URL, {method: "POST", body: JSON.stringify({type: "staff", ...P, ...extra})});
+  return r.json();
+}
+async function act(extra, done, draw){
+  if(busy) return; busy = true; say("送っています… / Sending…");
+  app.querySelectorAll("button").forEach(b => b.disabled = true);
+  let j;
+  try{ j = await call(extra); }
+  catch(e){ j = null; }
+  busy = false;
+  if(!j){ say("電波が悪いか、うまくつながりませんでした。反映されたかどうか、ページを開き直して確かめてください。 / Connection error. Please reload and check.", true); app.querySelectorAll("button").forEach(b => b.disabled = false); return; }
+  if(j.label || j.days) draw(j); else app.querySelectorAll("button").forEach(b => b.disabled = false);
+  if(j.ok && j.kept && j.kept.length) return say("予約が入っている日は、変えていません：" + j.kept.map(d => +d.slice(5, 7) + "/" + +d.slice(8)).join("、") + "。行けないときは、すぐ連絡してください。 / Some days have a booking and were not changed. Please contact us.", true);
+  say(j.ok ? done : ERR[j.error] || "うまくいきませんでした：" + j.error, !j.ok);
+}
+/* 取り消しは2回押したときだけ進む */
+function sure(btn, text, go){
+  btn.addEventListener("click", () => {
+    if(btn.classList.contains("sure")) return go();
+    app.querySelectorAll(".sure").forEach(b => { b.classList.remove("sure"); b.textContent = b.dataset.t; });
+    btn.dataset.t = btn.textContent; btn.classList.add("sure"); btn.textContent = text;
+  });
+}
+function admin(j){
+  const off = j.state !== "active" || j.past, missed = j.state === "active" && j.past && j.guides.length < j.need, short = j.guides.length < j.need;
+  const st = j.state === "refunded" ? [j.mode === "late" ? "この予約は取り消しました。返金はしていません。" : j.manual ? "Stripe で返金済みだったので、予約を取り消しました。お客さんにメールは送っていません。" : (j.auto ? "担当が決まらなかったので、自動でお断りして" : "この予約は取り消して") + "、全額を返金しました。", 0]
+    : j.state === "refunding" ? ["返金の途中です。うまくいくまで10分ごとにやり直します。" + (j.error ? "（" + j.error + "）" : ""), 1]
+    : missed ? ["担当が決まらないまま、開始時刻を過ぎました。お客さんに連絡してください。案内したときは、その人を担当に選んでください。", 1]
+    : j.past ? ["このツアーは始まっているか、終わっています。", 0]
+    : short ? [`担当があと${j.need - j.guides.length}人必要です。${j.deadline}までに決まらないと、自動でお断りして全額返金します。`, 1]
+    : ["担当が決まっています。前日の朝10時ごろ、ガイドに確認のメールを送ります。", 0];
+  app.innerHTML = `<h1>${esc(j.label)}</h1><p class="state${st[1] ? " bad" : ""}">${esc(st[0])}</p>${j.warn ? `<p class="state bad">${esc(j.warn)}</p>` : ""}
+    ${off && !missed && !j.guides.length ? "" : `<h2>担当</h2>${j.guides.map(g => `<div class="row"><span>${esc(g.name)}<br><span class="sub">${g.yes ? "「行けます」を確認済み" : "前日の確認はまだ"}</span></span>${off ? "" : `<span>${g.yes ? "" : `${j.eve ? `<button data-yes="${esc(g.name)}">本人に確認した</button>` : ""}`}<button data-out="${esc(g.name)}">外す</button></span>`}</div>`).join("") || `<p class="sub">まだ決まっていません。</p>`}`}
+    ${(!off && short) || missed ? `<h2>担当を選ぶ</h2><p class="sub">押すと、その人にお願いのメールが届きます。</p>${j.people.filter(p => !j.guides.some(g => g.name === p.name)).sort((a, b) => b.free - a.free).map(p => `<div class="row"><span>${esc(p.name)}<br><span class="sub">${p.free ? "この日に行けます" : "シフトが出ていません"}</span></span><span><button class="${p.free ? "main" : ""}" data-in="${esc(p.name)}" data-free="${p.free ? 1 : ""}">この人にする</button></span></div>`).join("") || `<p class="sub">${j.sheetError ? "シフトの表を読めないので、いまは担当を選べません。急ぐときはお客さんに連絡するか、下から取り消せます。" : "選べる人がいません。「担当できる人」の表に足してください。"}</p>`}` : ""}
+    <h2>お客さん</h2><dl><div><dt>名前</dt><dd>${esc(j.name)}</dd></div><div><dt>メール</dt><dd><a href="mailto:${esc(j.email)}">${esc(j.email)}</a></dd></div><div><dt>WhatsApp</dt><dd>${esc(j.phone || "なし")}</dd></div><div><dt>メモ</dt><dd>${esc(j.notes || "なし")}</dd></div><div><dt>支払い</dt><dd>${yen(j.paid)}</dd></div></dl>
+    ${off && !missed ? "" : `<h2>予約を取り消す</h2><p class="sub">お客さんへのメールと返金まで、自動で進みます。元には戻せません。</p><div class="stack"><button class="red" data-c="us">こちらの都合でお断りする（全額返金）</button>${missed ? "" : `<button class="red" data-c="guest">お客さんの都合で取り消す（全額返金）</button>`}${j.late && !missed ? `<button class="red" data-c="late">お客さんの都合で取り消す（24時間以内・返金なし）</button>` : ""}</div>`}`;
+  app.querySelectorAll("[data-in]").forEach(b => { const go = () => act({act: "assign", who: b.dataset.in}, b.dataset.in + " さんを担当にしました。", admin); b.dataset.free ? b.addEventListener("click", go) : sure(b, "本人がOKなら、もう一度押す", go); });
+  app.querySelectorAll("[data-out]").forEach(b => b.addEventListener("click", () => act({act: "unassign", who: b.dataset.out}, b.dataset.out + " さんを外しました。", admin)));
+  app.querySelectorAll("[data-yes]").forEach(b => b.addEventListener("click", () => act({act: "yes", who: b.dataset.yes}, "確認済みにしました。", admin)));
+  app.querySelectorAll("[data-c]").forEach(b => sure(b, b.dataset.c === "late" ? "もう一度押すと、取り消します（返金なし）" : `もう一度押すと、${yen(j.paid)}を返金します`, () => act({act: "cancel", mode: b.dataset.c}, "", admin)));
+}
+function guide(j){
+  if(j.no){ app.innerHTML = `<h1>${esc(j.label)}</h1><p class="state">担当から外しました。教えてくれてありがとうございます。<br>You're off this tour. Thank you for telling us.</p>`; return; }
+  app.innerHTML = `<h1>${esc(j.label)}</h1><p class="sub">${esc(j.tour)}</p>
+    ${j.yes ? `<p class="state">「行けます」を受け取りました。よろしくお願いします。<br>Thank you, you're confirmed.</p>` : ""}
+    <dl><div><dt>日時<br>Date</dt><dd>${esc(j.date)} ${esc(j.time)}（約${esc(j.hours)}時間）</dd></div><div><dt>人数<br>Guests</dt><dd>${esc(j.guests)}</dd></div><div><dt>お客さん<br>Guest</dt><dd>${esc(j.name)}</dd></div><div><dt>メモ<br>Notes</dt><dd>${esc(j.notes || "-")}</dd></div><div><dt>集合場所<br>Meet at</dt><dd>${esc(j.meeting)}</dd></div><div><dt>着く目安<br>Arrive by</dt><dd>${esc(j.arrive)}</dd></div></dl>
+    <div class="stack">${j.yes ? "" : `<button class="main" id="yes">行けます / I'll be there</button>`}<button class="red" id="no">行けません / I can't make it</button></div>`;
+  if($("#yes")) $("#yes").addEventListener("click", () => act({act: "yes"}, "", guide));
+  sure($("#no"), "もう一度押すと、担当から外れます / Tap again to confirm", () => act({act: "no"}, "", guide));
+}
+function shift(j){
+  const draft = {}; j.days.forEach(d => draft[d.d] = new Set(d.v));
+  app.innerHTML = `<h1>${esc(j.name)} さんのシフト</h1><p>行けるツアーを押して、最後に「保存する」を押してください。いくつ選んでも大丈夫です。<br><span class="sub">Tap every tour you can guide, then tap Save.</span></p>
+    <p class="sub"><b>毎月${j.due}日までに、翌々月の分まで入れてください。</b>このページのリンクは毎月同じです。<br>Every month by the ${j.due}th, please fill in all the days shown here. Your link stays the same.</p>
+    <p class="sub">時間は、ツアーの始まりと終わりです。開始の${j.early}分前には、集合場所に着くようにしてください。<br>Times are tour start and end. Please be at the meeting point ${j.early} minutes before the start.</p>
+    <p class="sub">予約が入っている日は取り消せません。行けなくなったら、すぐ連絡してください。<br>You can't remove a day that has a booking. Contact us right away if you can't make it.</p>
+    ${j.days.map((d, i) => { const w = new Date(d.d + "T00:00:00Z").getUTCDay(), m = +d.d.slice(5, 7), n = +d.d.slice(8);
+      return `${i === 0 || n === 1 ? `<h2>${m}月</h2>` : ""}<div class="day"><span class="${w === 0 ? "sun" : w === 6 ? "sat" : ""}">${m}/${n}<br>(${"日月火水木金土"[w]})</span><div>${j.tours.map(t => `<button type="button" data-d="${d.d}" data-k="${t.key}" aria-label="${m}月${n}日 ${t.ja} ${t.en} ${t.time}" aria-pressed="${d.v.includes(t.key)}" ${d.lock && d.v.includes(t.key) ? "disabled" : ""}>${t.ja}<small>${t.time}</small></button>`).join("")}</div></div>`; }).join("")}
+    <div class="bar"><button class="main" id="save">保存する / Save</button></div>`;
+  app.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => {
+    const s = draft[b.dataset.d], k = b.dataset.k; s.has(k) ? s.delete(k) : s.add(k);
+    b.setAttribute("aria-pressed", s.has(k)); say("まだ保存していません。 / Not saved yet.");
+  }));
+  $("#save").addEventListener("click", () => {
+    const days = {}; j.days.forEach(d => { const s = draft[d.d]; if(s.size !== d.v.length || d.v.some(k => !s.has(k))) days[d.d] = [...s]; });
+    act({act: "save", days}, "保存しました。 / Saved.", shift);
+  });
+}
+addEventListener("hashchange", () => location.reload());
+const draw = {admin, guide, shift}[P.p];
+if(!draw || !window.CONFIG || !(CONFIG.GAS_URL || CONFIG.STAFF_GAS_URL)){ app.innerHTML = `<p>${esc(ERR.link)}</p>`; return; }
+call({}).then(j => { if(j.ok) draw(j); else app.innerHTML = `<p>${esc(ERR[j.error] || "開けませんでした：" + j.error)}</p>`; })
+  .catch(() => { app.innerHTML = `<p>つながりませんでした。少しおいて、開き直してください。 / Couldn't connect. Please try again.</p>`; });
+})();
+</script>
+</body>
+</html>
