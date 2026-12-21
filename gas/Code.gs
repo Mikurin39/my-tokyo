@@ -34,11 +34,14 @@ const TOURS = {
                meeting: "Omoide Yokocho, near Shinjuku Station West Exit. We'll send the exact spot with a photo by email before the tour." },
   shibuya:   { name: "Shibuya Crossing & Yokocho Bar Hop", price: 12800, small: { 1: 30000, 2: 17500, 3: 13500 }, max: 10, hours: 3.2, slots: ["17:30"], minAge: 20,
                meeting: "In front of the \"Myth of Tomorrow\" mural, in the indoor passage between JR Shibuya Station and Shibuya Mark City." },
-  shimokita: { name: "Shimokitazawa Vintage, Curry & Bar Alley", price: 9800, max: 8, hours: 3, slots: ["16:30"], minAge: 20,
-               meeting: "Shimokitazawa Station, Odakyu Central Exit (not the Keio Central Exit)." },
+  shimokita: { name: "Shimokitazawa Vintage, Curry & Cream Puff Tour", price: 6800, small: { 1: 9800 }, max: 8, hours: 2.67, slots: ["11:00"], minAge: 0,
+               closed: {"from": "2027-01-08", "dow": [2], "open": ["2027-02-23", "2027-11-23"], "dates": ["2027-02-24", "2027-11-24"]},
+               meeting: "Shimokitazawa Station, outside the Odakyu Line East Gate (sign: \"Odakyu Line ONLY\"), next to the area map board. Your guide will hold an \"Okaeri Trip\" sign." },
   shrine:    { name: "Meiji Jingu Shrine & Senso-ji Temple Morning Tour", price: 9800, max: 10, hours: 4.2, slots: ["09:00"], minAge: 0,
                meeting: "JR Harajuku Station, West Exit." }
 };
+/* サイトの js/tour.js の closedDay と同じ決まり */
+function closedDay_(t, v) { const c = t.closed; if (!c) return false; if ((c.dates || []).indexOf(v) >= 0 || (c.from && v < c.from)) return true; if ((c.open || []).indexOf(v) >= 0) return false; return (c.dow || []).indexOf(new Date(Date.parse(v + "T12:00:00+09:00")).getUTCDay()) >= 0; }
 const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;   // 宛先は1つだけ
 const unitPrice = function (t, n) { return (t.small && t.small[n]) || t.price; };
 const yen = function (n) { return "¥" + Number(n).toLocaleString("en-US"); };
@@ -116,6 +119,7 @@ function doPost(e) {
     if (!(guests >= 1 && guests <= t.max)) throw new Error("number of guests must be 1 to " + t.max);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date) || t.slots.indexOf(b.time) < 0) throw new Error("bad date or time");
     if (t.minAge && b.ageOk !== true) throw new Error("age not confirmed");
+    if (closedDay_(t, b.date)) throw new Error("no tour on this date");
     const start = new Date(b.date + "T" + b.time + ":00+09:00");
     const end = new Date(start.getTime() + t.hours * 3600 * 1000);
     const now = Date.now();

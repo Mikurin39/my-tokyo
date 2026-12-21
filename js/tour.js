@@ -131,7 +131,10 @@ const tokyoISO = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Tokyo"}
 const today = new Date(tokyoISO + "T00:00");
 const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + CFG.MAX_ADVANCE_DAYS);
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const B = {guests: Math.min(2, T.max || 2), date: "", time: T.slots ? (T.slots.length === 1 ? T.slots[0] : "") : "", view: new Date(today.getFullYear(), today.getMonth(), 1), step: 1, busy: {}, pay: false};
+/* T.closed: {from:"YYYY-MM-DD", dow:[0-6], open:[dates], dates:[dates]}. open beats dow; dates are always closed. */
+const closedDay = v => { const c = T.closed; if(!c) return false; if((c.dates||[]).includes(v) || (c.from && v < c.from)) return true; if((c.open||[]).includes(v)) return false; return (c.dow||[]).includes(new Date(v + "T00:00").getDay()); };
+const firstView = T.closed && T.closed.from && new Date(T.closed.from + "T00:00") > today ? new Date(T.closed.from + "T00:00") : today;
+const B = {guests: Math.min(2, T.max || 2), date: "", time: T.slots ? (T.slots.length === 1 ? T.slots[0] : "") : "", view: new Date(firstView.getFullYear(), firstView.getMonth(), 1), step: 1, busy: {}, pay: false};
 const guestsTxt = n => String(n) === "1" ? t("tour.guest1") : t("tour.guestsN", {n});
 const unit = n => (T.small && T.small[n]) || T.price;   // small groups (1-3) pay more per person
 const locale = {en:"en-US", ja:"ja-JP", fr:"fr-FR", "zh-Hant":"zh-TW", ko:"ko-KR"}[I.lang] || "en-US";
@@ -145,7 +148,7 @@ function cal(){
   const dows = Array.from({length:7}, (_,i) => new Date(2023,0,1+i).toLocaleDateString(locale,{weekday:"narrow"}));
   let cells = dows.map(d => `<span class="dw" aria-hidden="true">${d}</span>`).join("") + "<span></span>".repeat(first);
   for(let d=1; d<=days; d++){
-    const dt = new Date(y,m,d), v = iso(dt), off = dt <= today || dt > maxDate || (B.busy[v] && B.busy[v].fullDay);
+    const dt = new Date(y,m,d), v = iso(dt), off = dt <= today || dt > maxDate || closedDay(v) || (B.busy[v] && B.busy[v].fullDay);
     cells += `<button type="button" data-d="${v}" ${off?"disabled":""} aria-pressed="${B.date===v}" aria-label="${esc(dt.toLocaleDateString(locale,{weekday:"long", month:"long", day:"numeric"}))}">${d}</button>`;
   }
   const canPrev = new Date(y,m,1) > new Date(today.getFullYear(), today.getMonth(), 1), canNext = new Date(y,m+1,1) <= maxDate;
