@@ -1,5 +1,5 @@
-@font-face{font-family:UD;src:url(font-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:UD;src:url(font-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:UD;src:url(font-Regular.woff2?v=d3506f9f) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:UD;src:url(font-Bold.woff2?v=5116c544) format('woff2');font-weight:700;font-display:swap}
 :root{--ink:#1f1c19;--text:#2c2925;--grey:#6a655e;--line:#dcd9d4;--red:#c2452d;--bg:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
