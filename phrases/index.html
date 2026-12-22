@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Japanese phrases you can swap | Okaeri Trip</title>
+<meta name="description" content="Pick a Japanese phrase, change one word, and say it. Free travel phrasebook in English, Chinese, Korean and French.">
+<meta property="og:title" content="Change one word and it’s your sentence. Japanese for travellers">
+<meta property="og:description" content="Pick a phrase, change one word, and say it. English, 中文, 한국어, Français.">
+<meta property="og:image" content="https://okaeritrip.com/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://okaeritrip.com/phrases/">
+<link rel="canonical" href="https://okaeritrip.com/phrases/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="../js/analytics.js"></script>
+</head>
+<body>
+<header class="top">
+  <a href="https://okaeritrip.com/" class="logo"><img src="logo.png" width="130" height="26" alt="Okaeri Trip"></a>
+</header>
+<div class="langs" id="langs" role="group" aria-label="Language"></div>
+<main>
+  <section class="hero">
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div id="demo"></div>
+  </section>
+  <nav id="nav"></nav>
+  <div id="list"></div>
+</main>
+<footer id="foot"></footer>
+<div id="show" role="dialog" aria-modal="true" aria-labelledby="showJa" hidden>
+  <button class="close" id="showX"></button>
+  <p class="ja" id="showJa" lang="ja" data-clarity-mask="true"></p>
+  <p class="meaning" id="showMean" data-clarity-mask="true"></p>
+</div>
+<p id="toast" role="status"></p>
+<noscript>Please turn on JavaScript to use this phrasebook.</noscript>
+<script src="data.js"></script>
+<script src="romaji.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -441,6 +441,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://okaeritrip.com/privacy.html"/>
   </url>
   <url>
+    <loc>https://okaeritrip.com/phrases/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://okaeritrip.com/blog/en/</loc>
     <lastmod>2026-11-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://okaeritrip.com/blog/en/"/>

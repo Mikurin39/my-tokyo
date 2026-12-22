@@ -48,7 +48,7 @@
   okStart();
   if(!GA_ID) return;
 
-  var page = location.pathname.indexOf("/blog/") >= 0 ? "blog" : /tour\.html$/.test(location.pathname) ? "tour" : "home";
+  var page = location.pathname.indexOf("/blog/") >= 0 ? "blog" : /tour\.html$/.test(location.pathname) ? "tour" : location.pathname.indexOf("/phrases/") >= 0 ? "phrases" : "home";
   var tq = new URLSearchParams(safeQuery()).get("t") || "";
 
   // how far down people read: 25 / 50 / 75 / 100 % (only after the visitor really scrolls)

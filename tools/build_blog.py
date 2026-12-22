@@ -654,6 +654,7 @@ def write_sitemap(posts):
     for k in tour_keys():
         page(f"tour.html?t={k}", PAGES_LASTMOD, "0.8")
     page("privacy.html", PAGES_LASTMOD, "0.2")
+    urls.append(f"  <url>\n    <loc>{SITE}/phrases/</loc>\n    <lastmod>2026-12-22</lastmod>\n    <priority>0.6</priority>\n  </url>")   # Japanese phrasebook (switches language by itself)
 
     def group(loc_fn, lastmod):
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{LANGS[l]["html"]}" href="{loc_fn(l)}"/>' for l in LANGS)
