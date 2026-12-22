@@ -425,7 +425,7 @@
     document.title = u.title + " | Okaeri Trip";
     $("#h1").textContent = u.h1;
     $("#lead").textContent = u.lead;
-    document.querySelectorAll("#langs button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === lang));
+    $("#lang").value = lang;
     $("#demo").textContent = "";
     $("#demo").append(stage(items.where, demo));
     const list = $("#list");
@@ -456,25 +456,25 @@
   }
   const demo = { sel: [1], own: "" };
   for (const l in LANGS) {
-    const b = el("button", null, LANGS[l]);
-    b.dataset.l = l;
-    b.lang = l;
-    b.onclick = () => {
-      lang = l;
-      try {
-        localStorage.setItem("okaeri_phrases_lang", l);
-      } catch {
-      }
-      try {
-        const q = new URL(location.href);
-        q.searchParams.set("lang", l);
-        history.replaceState(null, "", q.href);
-      } catch {
-      }
-      render();
-    };
-    $("#langs").append(b);
+    const o = el("option", null, LANGS[l]);
+    o.value = l;
+    o.lang = l;
+    $("#lang").append(o);
   }
+  $("#lang").onchange = (e) => {
+    lang = e.target.value;
+    try {
+      localStorage.setItem("okaeri_phrases_lang", lang);
+    } catch {
+    }
+    try {
+      const q = new URL(location.href);
+      q.searchParams.set("lang", lang);
+      history.replaceState(null, "", q.href);
+    } catch {
+    }
+    render();
+  };
   $("#showX").onclick = closeShow;
   document.addEventListener("keydown", (e) => {
     if ($("#show").hidden) return;
