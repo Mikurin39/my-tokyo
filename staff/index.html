@@ -102,7 +102,7 @@ function guide(j){
   if(j.no){ app.innerHTML = `<h1>${esc(j.label)}</h1><p class="state">担当から外しました。教えてくれてありがとうございます。<br>You're off this tour. Thank you for telling us.</p>`; return; }
   app.innerHTML = `<h1>${esc(j.label)}</h1><p class="sub">${esc(j.tour)}</p>
     ${j.yes ? `<p class="state">「行けます」を受け取りました。よろしくお願いします。<br>Thank you, you're confirmed.</p>` : ""}
-    <dl><div><dt>日時<br>Date</dt><dd>${esc(j.date)} ${esc(j.time)}（約${esc(j.hours)}時間）</dd></div><div><dt>人数<br>Guests</dt><dd>${esc(j.guests)}</dd></div><div><dt>お客さん<br>Guest</dt><dd>${esc(j.name)}</dd></div><div><dt>メモ<br>Notes</dt><dd>${esc(j.notes || "-")}</dd></div><div><dt>集合場所<br>Meet at</dt><dd>${esc(j.meeting)}</dd></div><div><dt>着く目安<br>Arrive by</dt><dd>${esc(j.arrive)}</dd></div></dl>
+    <dl><div><dt>日時<br>Date</dt><dd>${esc(j.date)} ${esc(j.time)}${j.until ? "–" + esc(j.until) : ""}</dd></div><div><dt>人数<br>Guests</dt><dd>${esc(j.guests)}</dd></div><div><dt>お客さん<br>Guest</dt><dd>${esc(j.name)}</dd></div><div><dt>メモ<br>Notes</dt><dd>${esc(j.notes || "-")}</dd></div><div><dt>集合場所<br>Meet at</dt><dd>${esc(j.meeting)}</dd></div><div><dt>着く目安<br>Arrive by</dt><dd>${esc(j.arrive)}</dd></div></dl>
     <div class="stack">${j.yes ? "" : `<button class="main" id="yes">行けます / I'll be there</button>`}<button class="red" id="no">行けません / I can't make it</button></div>`;
   if($("#yes")) $("#yes").addEventListener("click", () => act({act: "yes"}, "", guide));
   sure($("#no"), "もう一度押すと、担当から外れます / Tap again to confirm", () => act({act: "no"}, "", guide));
@@ -114,7 +114,7 @@ function shift(j){
     <p class="sub">時間は、ツアーの始まりと終わりです。開始の${j.early}分前には、集合場所に着くようにしてください。<br>Times are tour start and end. Please be at the meeting point ${j.early} minutes before the start.</p>
     <p class="sub">予約が入っている日は取り消せません。行けなくなったら、すぐ連絡してください。<br>You can't remove a day that has a booking. Contact us right away if you can't make it.</p>
     ${j.days.map((d, i) => { const w = new Date(d.d + "T00:00:00Z").getUTCDay(), m = +d.d.slice(5, 7), n = +d.d.slice(8);
-      return `${i === 0 || n === 1 ? `<h2>${m}月</h2>` : ""}<div class="day"><span class="${w === 0 ? "sun" : w === 6 ? "sat" : ""}">${m}/${n}<br>(${"日月火水木金土"[w]})</span><div>${j.tours.map(t => `<button type="button" data-d="${d.d}" data-k="${t.key}" aria-label="${m}月${n}日 ${t.ja} ${t.en} ${t.time}" aria-pressed="${d.v.includes(t.key)}" ${d.lock && d.v.includes(t.key) ? "disabled" : ""}>${t.ja}<small>${t.time}</small></button>`).join("")}</div></div>`; }).join("")}
+      return `${i === 0 || n === 1 ? `<h2>${m}月</h2>` : ""}<div class="day"><span class="${w === 0 ? "sun" : w === 6 ? "sat" : ""}">${m}/${n}<br>(${"日月火水木金土"[w]})</span><div>${j.tours.map(t => `<button type="button" data-d="${d.d}" data-k="${t.key}" aria-label="${m}月${n}日 ${t.ja} ${t.en} ${t.time}" aria-pressed="${d.v.includes(t.key)}" ${(d.lock && d.v.includes(t.key)) || (d.off || []).includes(t.key) ? "disabled" : ""}>${t.ja}<small>${(d.off || []).includes(t.key) ? "お休み / No tour" : t.time}</small></button>`).join("")}</div></div>`; }).join("")}
     <div class="bar"><button class="main" id="save">保存する / Save</button></div>`;
   app.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => {
     const s = draft[b.dataset.d], k = b.dataset.k; s.has(k) ? s.delete(k) : s.add(k);
