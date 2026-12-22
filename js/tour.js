@@ -87,7 +87,7 @@ $("#main").innerHTML = `
       <section><h2>${t("tour.meeting")}</h2><p class="meet">${ICON.pin}<span>${esc(X.meeting)}</span></p></section>
       <section class="inc-sec"><div><h2>${t("tour.included")}</h2><ul class="inc">${X.included.map(i => `<li>${ICON.check}${esc(i)}</li>`).join("")}</ul></div>
         <div><h2>${t("tour.notIncluded")}</h2><ul class="exc">${X.excluded.map(i => `<li>${ICON.x}${esc(i)}</li>`).join("")}</ul></div></section>
-      <section><h2>${t("tour.info")}</h2><ul class="info">${X.info.map(i => `<li>${esc(i)}</li>`).join("")}
+      <section><h2>${t("tour.info")}</h2><ul class="info">${tk === "photo" ? "" : `<li>${esc(t("tour.guideNote"))}</li>`}${X.info.map(i => `<li>${esc(i)}</li>`).join("")}
         ${isBook ? `<li>${t("tour.cancel")}</li>` : ""}</ul></section>
       <section><h2>${t("tour.faq")}</h2><div class="faq">${X.faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
       ${isBook ? "" : `<section id="request" class="req-sec"><h2>${t("tour.sendRequest")}</h2><div id="reqBox" data-clarity-mask="true"></div></section>`}
