@@ -1,11 +1,11 @@
 (() => {
   const LANGS = { en: "English", "zh-Hant": "繁體中文", "zh-Hans": "简体中文", ko: "한국어", fr: "Français" };
   const UI = {
-    en: { title: "Japanese phrases you can swap", h1: "Change one word and it’s your sentence.", lead: "The dark box is the part you can change. Tap a word below it.", listen: "Listen", show: "Show to someone", save: "Save", saved: "Saved", close: "Close", mine: "Saved phrases", type: "Or type your own", nosave: "Saved only until you close this page. Your browser blocks storage.", novoice: "Can’t play Japanese audio here. Try Safari or Chrome, or add a Japanese voice in your phone’s settings.", nav: "Topics", foot: "Made by Okaeri Trip. We run small guided tours in Tokyo.", tours: "See our tours", ig: "Instagram", changeable: "change this word" },
-    "zh-Hant": { title: "換一個詞就能用的日文", h1: "換一個詞，就是你要說的話。", lead: "深色方塊是可以替換的部分。點下面的詞試試看。", listen: "播放", show: "給對方看", save: "收藏", saved: "已收藏", close: "關閉", mine: "我的收藏", type: "或自己輸入", nosave: "只會保留到關閉此頁為止，瀏覽器不允許儲存。", novoice: "這裡無法播放日文語音。請改用 Safari 或 Chrome，或在手機設定中加入日文語音。", nav: "主題", foot: "由 Okaeri Trip 製作。我們在東京提供小團導覽。", tours: "看看我們的行程", ig: "Instagram", changeable: "可替換" },
-    "zh-Hans": { title: "换一个词就能用的日语", h1: "换一个词，就是你要说的话。", lead: "深色方块是可以替换的部分。点下面的词试试看。", listen: "播放", show: "给对方看", save: "收藏", saved: "已收藏", close: "关闭", mine: "我的收藏", type: "或自己输入", nosave: "只会保留到关闭此页为止，浏览器不允许存储。", novoice: "这里无法播放日语语音。请改用 Safari 或 Chrome，或在手机设置中添加日语语音。", nav: "主题", foot: "由 Okaeri Trip 制作。我们在东京提供小团导览。", tours: "看看我们的行程", ig: "Instagram", changeable: "可替换" },
-    ko: { title: "단어만 바꿔 쓰는 일본어", h1: "단어 하나만 바꾸면 내 문장이 돼요.", lead: "진한 칸이 바꿀 수 있는 부분이에요. 아래 단어를 눌러 보세요.", listen: "듣기", show: "보여 주기", save: "저장", saved: "저장됨", close: "닫기", mine: "저장한 표현", type: "직접 입력하기", nosave: "브라우저가 저장을 막고 있어서 페이지를 닫으면 사라져요.", novoice: "여기서는 일본어 음성을 재생할 수 없어요. Safari나 Chrome에서 열거나, 휴대폰 설정에서 일본어 음성을 추가해 주세요.", nav: "주제", foot: "Okaeri Trip이 만들었어요. 도쿄에서 소규모 가이드 투어를 하고 있어요.", tours: "투어 보기", ig: "Instagram", changeable: "바꿀 수 있는 단어" },
-    fr: { title: "Le japonais, un mot à la fois", h1: "Changez un mot, la phrase est à vous.", lead: "La case foncée est la partie à changer. Touchez un mot en dessous.", listen: "Écouter", show: "Montrer", save: "Garder", saved: "Gardé", close: "Fermer", mine: "Phrases gardées", type: "Ou écrivez le vôtre", nosave: "Gardé seulement jusqu’à la fermeture de la page : le navigateur bloque l’enregistrement.", novoice: "Impossible de lire le japonais ici. Essayez Safari ou Chrome, ou ajoutez une voix japonaise dans les réglages du téléphone.", nav: "Thèmes", foot: "Créé par Okaeri Trip. Nous proposons des visites guidées en petit groupe à Tokyo.", tours: "Voir nos visites", ig: "Instagram", changeable: "mot à changer" }
+    en: { pick: "Choose a topic", all: "Phrases", mine: "My list", empty: "Nothing saved yet. Tap Save under any phrase and it will be kept here.", practice: "Practice", phint: "Read the meaning, say it in Japanese, then check.", reveal: "Show the Japanese", again: "Again", got: "Got it", done: "You’ve been through them all.", redo: "Practice again", back: "Back to My list", known: "Remembered", added: "Saved to My list", removed: "Removed from My list", undo: "Undo", remove: "Remove", title: "Japanese phrases you can swap", h1: "Change one word and it’s your sentence.", lead: "The dark box is the part you can change. Tap a word below it.", listen: "Listen", save: "Save", saved: "Saved", type: "Or type your own", nosave: "Saved only until you close this page. Your browser blocks storage.", novoice: "Can’t play Japanese audio here. Try Safari or Chrome, or add a Japanese voice in your phone’s settings.", nav: "Topics", foot: "Made by Okaeri Trip. We run small guided tours in Tokyo.", tours: "See our tours", ig: "Instagram", changeable: "change this word" },
+    "zh-Hant": { pick: "選擇主題", all: "例句", mine: "我的單字本", empty: "還沒有收藏。點句子下方的「收藏」，就會放在這裡。", practice: "背誦練習", phint: "看著意思，試著用日文說出來，再看答案。", reveal: "看日文", again: "再練一次", got: "記住了", done: "全部練習完了。", redo: "重新練習", back: "回到單字本", known: "已記住", added: "已加入單字本", removed: "已從單字本移除", undo: "復原", remove: "移除", title: "換一個詞就能用的日文", h1: "換一個詞，就是你要說的話。", lead: "深色方塊是可以替換的部分。點下面的詞試試看。", listen: "播放", save: "收藏", saved: "已收藏", type: "或自己輸入", nosave: "只會保留到關閉此頁為止，瀏覽器不允許儲存。", novoice: "這裡無法播放日文語音。請改用 Safari 或 Chrome，或在手機設定中加入日文語音。", nav: "主題", foot: "由 Okaeri Trip 製作。我們在東京提供小團導覽。", tours: "看看我們的行程", ig: "Instagram", changeable: "可替換" },
+    "zh-Hans": { pick: "选择主题", all: "例句", mine: "我的生词本", empty: "还没有收藏。点句子下方的“收藏”，就会放在这里。", practice: "背诵练习", phint: "看着意思，试着用日语说出来，再看答案。", reveal: "看日语", again: "再练一次", got: "记住了", done: "全部练习完了。", redo: "重新练习", back: "回到生词本", known: "已记住", added: "已加入生词本", removed: "已从生词本移除", undo: "撤销", remove: "移除", title: "换一个词就能用的日语", h1: "换一个词，就是你要说的话。", lead: "深色方块是可以替换的部分。点下面的词试试看。", listen: "播放", save: "收藏", saved: "已收藏", type: "或自己输入", nosave: "只会保留到关闭此页为止，浏览器不允许存储。", novoice: "这里无法播放日语语音。请改用 Safari 或 Chrome，或在手机设置中添加日语语音。", nav: "主题", foot: "由 Okaeri Trip 制作。我们在东京提供小团导览。", tours: "看看我们的行程", ig: "Instagram", changeable: "可替换" },
+    ko: { pick: "주제 고르기", all: "표현", mine: "내 단어장", empty: "아직 저장한 표현이 없어요. 표현 아래의 ‘저장’을 누르면 여기에 모여요.", practice: "외우기", phint: "뜻을 보고 일본어로 말해 본 다음 확인해 보세요.", reveal: "일본어 보기", again: "다시 볼래요", got: "외웠어요", done: "끝까지 다 봤어요.", redo: "다시 연습하기", back: "내 단어장으로", known: "외운 표현", added: "내 단어장에 저장했어요", removed: "내 단어장에서 뺐어요", undo: "되돌리기", remove: "빼기", title: "단어만 바꿔 쓰는 일본어", h1: "단어 하나만 바꾸면 내 문장이 돼요.", lead: "진한 칸이 바꿀 수 있는 부분이에요. 아래 단어를 눌러 보세요.", listen: "듣기", save: "저장", saved: "저장됨", type: "직접 입력하기", nosave: "브라우저가 저장을 막고 있어서 페이지를 닫으면 사라져요.", novoice: "여기서는 일본어 음성을 재생할 수 없어요. Safari나 Chrome에서 열거나, 휴대폰 설정에서 일본어 음성을 추가해 주세요.", nav: "주제", foot: "Okaeri Trip이 만들었어요. 도쿄에서 소규모 가이드 투어를 하고 있어요.", tours: "투어 보기", ig: "Instagram", changeable: "바꿀 수 있는 단어" },
+    fr: { pick: "Thèmes", all: "Phrases", mine: "Ma liste", empty: "Rien ici pour l’instant. Touchez « Garder » sous une phrase pour la retrouver ici.", practice: "M’entraîner", phint: "Lisez le sens, dites la phrase en japonais, puis vérifiez.", reveal: "Voir le japonais", again: "À revoir", got: "Je la sais", done: "Vous avez tout revu.", redo: "Recommencer", back: "Retour à ma liste", known: "Apprise", added: "Ajoutée à Ma liste", removed: "Retirée de Ma liste", undo: "Annuler", remove: "Retirer", title: "Le japonais, un mot à la fois", h1: "Changez un mot, la phrase est à vous.", lead: "La case foncée est la partie à changer. Touchez un mot en dessous.", listen: "Écouter", save: "Garder", saved: "Gardée", type: "Ou écrivez le vôtre", nosave: "Gardée seulement jusqu’à la fermeture de la page : le navigateur bloque l’enregistrement.", novoice: "Impossible de lire le japonais ici. Essayez Safari ou Chrome, ou ajoutez une voix japonaise dans les réglages du téléphone.", nav: "Thèmes", foot: "Créé par Okaeri Trip. Nous proposons des visites guidées en petit groupe à Tokyo.", tours: "Voir nos visites", ig: "Instagram", changeable: "mot à changer" }
   };
   const TRIM = { fr: { where: /^(est|sont) /, howmuch: /^(coûtent|coûte) /, go: /^(à |au )/, getto: /^à (la |l’)?/, train: /^à (la |l’)?/, from: /^(du |des |de |d’)/, allergy: /^(aux |au |à )/, cannoteat: /^de /, hurts: /^(à la |aux |au )/ } };
   const YOMI = /一日券\[|辛\[|[一二三四五]人\[|[一二三四]\[|生\[なま|行\[い\]き$|名様\[|[A-Za-z]\[/;
@@ -60,10 +60,10 @@
       const slots = p.slots || [], own = typeof x.own === "string" ? x.own.slice(0, 30) : "";
       if (x.w.length !== slots.length) return null;
       const sel = x.w.map((w, i) => w === null ? p.own && i === 0 && own ? -1 : null : slots[i].findIndex((o) => JP.plain(o.ja) === w));
-      return sel.some((n, i) => n === null || n === -1 && x.w[i] !== null) ? null : { k: x.k, sel, own };
+      return sel.some((n, i) => n === null || n === -1 && x.w[i] !== null) ? null : { k: x.k, sel, own, d: x.d ? 1 : 0 };
     }).filter(Boolean);
   }
-  const keep = () => store.set(KEY, saved.map((x) => ({ k: x.k, w: x.sel.map((n, i) => n === -1 ? null : JP.plain(items[x.k].slots[i][n].ja)), own: x.own })));
+  const keep = () => store.set(KEY, saved.map((x) => ({ k: x.k, w: x.sel.map((n, i) => n === -1 ? null : JP.plain(items[x.k].slots[i][n].ja)), own: x.own, d: x.d ? 1 : 0 })));
   let saved = load();
   const has = (l) => Object.prototype.hasOwnProperty.call(LANGS, l);
   function pickLang() {
@@ -211,12 +211,20 @@
     } catch {
     }
   }
-  function toast(t) {
+  function toast(t, undo) {
     const e = $("#toast");
     e.textContent = t;
+    if (undo) {
+      const b = el("button", null, UI[lang].undo);
+      b.onclick = () => {
+        e.classList.remove("on");
+        undo();
+      };
+      e.append(b);
+    }
     e.classList.add("on");
     clearTimeout(toastT);
-    toastT = setTimeout(() => e.classList.remove("on"), 5e3);
+    toastT = setTimeout(() => e.classList.remove("on"), undo ? 7e3 : t.length > 40 ? 6e3 : 2500);
   }
   function speak(p, s) {
     const no = () => {
@@ -260,51 +268,33 @@
       no();
     }
   }
-  let back = null;
-  function openShow(from) {
-    back = from;
-    $("#show").hidden = false;
-    document.body.classList.add("showing");
-    $("#showX").focus();
-  }
-  function closeShow() {
-    $("#show").hidden = true;
-    document.body.classList.remove("showing");
-    if (back) back.focus();
-  }
   const same = (a, b) => a.k === b.k && JSON.stringify(a.sel) === JSON.stringify(b.sel) && (a.own || "") === (b.own || "");
   const snap = (p, s) => ({ k: p.key, sel: [...s.sel], own: s.sel.includes(-1) ? s.own : "" });
+  const MARK = '<svg viewBox="0 0 16 20" width="13" height="16" aria-hidden="true"><path d="M2 1.5h12v16.2l-6-4.4-6 4.4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  function changed() {
+    const ok = keep();
+    document.querySelectorAll(".act").forEach((e) => e.sync && e.sync());
+    tabs();
+    return ok;
+  }
   function actions(p, s) {
-    const u = UI[lang], d = el("div", "act"), a = el("button", "main", u.listen), b = el("button", null, u.show), c = el("button");
+    const u = UI[lang], d = el("div", "act"), a = el("button", "main", u.listen), c = el("button", "save");
     a.onclick = () => speak(p, s);
-    b.onclick = () => {
-      sentence($("#showJa"), p, s);
-      $("#showMean").textContent = meaning(p, s);
-      $("#showX").textContent = u.close;
-      openShow(b);
-    };
-    d.names = () => [a, b, c].forEach((x) => x.setAttribute("aria-label", x.textContent + ": " + JP.plain(fullJa(p, { ...s, own: "" }))));
     d.sync = () => {
       const on = saved.some((x) => same(x, snap(p, s)));
-      c.textContent = on ? u.saved : u.save;
+      c.innerHTML = MARK;
+      c.append(el("span", null, on ? u.saved : u.save));
       c.setAttribute("aria-pressed", on);
-      d.names();
+      [a, c].forEach((x) => x.setAttribute("aria-label", x.textContent + ": " + JP.plain(fullJa(p, { ...s, own: "" }))));
     };
     c.onclick = () => {
       const x = snap(p, s), i = saved.findIndex((y) => same(x, y));
       i < 0 ? saved.unshift(x) : saved.splice(i, 1);
-      const inMine = !!d.closest("#sec-mine");
-      if (!keep() && i < 0) toast(UI[lang].nosave);
-      document.querySelectorAll(".act").forEach((e) => e.sync());
-      mine();
-      nav();
-      if (inMine) {
-        const f = $("#sec-mine button") || $("#nav a");
-        f.focus();
-      }
+      const ok = changed();
+      toast(i < 0 ? ok ? u.added : u.nosave : u.removed);
     };
     d.sync();
-    d.append(a, b, c);
+    d.append(a, c);
     return d;
   }
   function stage(p, s) {
@@ -394,30 +384,175 @@
     if (st(p).open) set(true);
     return li;
   }
+  let deck = null;
+  function line(x) {
+    const p = items[x.k], s = { sel: [...x.sel], own: x.own || "" }, ja = el("p", "ja"), ro = el("p", "roma"), me = el("p", "meaning", meaning(p, s));
+    mask(ja, ro, me);
+    sentence(ja, p, s);
+    roma(ro, p, s);
+    return { p, s, ja, ro, me };
+  }
+  const btn = (t, c, f) => {
+    const b = el("button", c, t);
+    b.onclick = f;
+    return b;
+  };
+  function start() {
+    const left = saved.filter((x) => !x.d), q = left.length ? left : [...saved];
+    deck = { q, n: q.length, open: false };
+    mine();
+    scrollTo(0, 0);
+    $("#mine button").focus();
+  }
+  function card(host, u) {
+    if (!deck.q.length) {
+      host.append(el("h1", null, u.done), el("div", "act"));
+      host.lastChild.append(btn(u.back, "main", () => {
+        deck = null;
+        mine();
+        scrollTo(0, 0);
+      }), btn(u.redo, null, () => {
+        deck = { q: [...saved], n: saved.length, open: false };
+        mine();
+      }));
+      return;
+    }
+    const x = deck.q[0], c = line(x), box = el("div", "card"), next = (ok) => {
+      x.d = ok ? 1 : 0;
+      keep();
+      deck.q.shift();
+      if (!ok) deck.q.push(x);
+      deck.open = false;
+      mine();
+      const f = $("#mine .card .meaning") || $("#mine h1");
+      f.tabIndex = -1;
+      f.focus();
+    };
+    box.append(el("p", "count", `${deck.n - deck.q.length + 1} / ${deck.n}`), c.me);
+    if (deck.open) {
+      const l = el("div", "act"), g = el("div", "act judge");
+      l.append(btn(u.listen, null, () => speak(c.p, c.s)));
+      g.append(btn(u.again, null, () => next(false)), btn(u.got, "main", () => next(true)));
+      box.append(c.ja, c.ro, l, g);
+    } else {
+      const g = el("div", "act judge");
+      g.append(btn(u.reveal, "main", () => {
+        deck.open = true;
+        mine();
+        const j = $("#mine .card .ja");
+        j.tabIndex = -1;
+        j.focus();
+      }));
+      box.append(el("p", "tip", u.phint), g);
+    }
+    host.append(btn(u.back, "back", () => {
+      deck = null;
+      mine();
+      scrollTo(0, 0);
+    }), box);
+  }
   function mine() {
-    const h = $("#sec-mine");
-    h.hidden = !saved.length;
-    const ul = h.querySelector("ul");
-    ul.textContent = "";
+    const h = $("#mine"), u = UI[lang];
+    h.textContent = "";
+    if (deck) {
+      deck.q = deck.q.filter((x) => saved.includes(x));
+      if (!saved.length) deck = null;
+    }
+    if (deck) {
+      if (deck.q.length || deck.n) return card(h, u);
+    }
+    h.append(el("h1", null, u.mine));
+    if (!saved.length) {
+      h.append(el("p", "empty", u.empty));
+      return;
+    }
+    const g = el("div", "go");
+    g.append(btn(u.practice, "main", start), el("p", null, u.phint));
+    h.append(g);
+    const ul = el("ul");
     saved.forEach((x) => {
-      const p = items[x.k], s = { sel: x.sel ? [...x.sel] : [], own: x.own || "" }, li = el("li", "fix"), ja = el("p", "ja"), ro = el("p", "roma");
-      const me = el("p", "meaning", meaning(p, s));
-      mask(ja, ro, me);
-      sentence(ja, p, s);
-      roma(ro, p, s);
-      li.append(ja, ro, me, actions(p, s));
+      const c = line(x), li = el("li", "fix"), a = el("div", "act");
+      if (x.d) li.append(el("p", "known", u.known));
+      a.append(btn(u.listen, null, () => speak(c.p, c.s)), btn(u.remove, "quiet", () => {
+        const i = saved.indexOf(x);
+        saved.splice(i, 1);
+        changed();
+        mine();
+        const f = $("#mine li:nth-child(" + Math.min(i + 1, saved.length || 1) + ") button") || $("#tabAll");
+        f.focus();
+        toast(UI[lang].removed, () => {
+          saved.splice(i, 0, x);
+          changed();
+          if (inMine()) {
+            mine();
+            const b = $("#mine li:nth-child(" + (i + 1) + ") button");
+            if (b) b.focus();
+          }
+        });
+      }));
+      [...a.children].forEach((b) => b.setAttribute("aria-label", b.textContent + ": " + JP.plain(fullJa(c.p, { ...c.s, own: "" }))));
+      li.append(c.ja, c.ro, c.me, a);
       ul.append(li);
     });
+    h.append(ul);
   }
-  function nav() {
-    const n = $("#nav");
-    n.setAttribute("aria-label", UI[lang].nav);
-    n.textContent = "";
-    [...saved.length ? [{ id: "mine", n: UI[lang].mine }] : [], ...PHRASES.map((s) => ({ id: s.id, n: T(s.t) }))].forEach((s) => {
-      const a = el("a", null, s.n);
-      a.href = "#sec-" + s.id;
-      n.append(a);
-    });
+  const inMine = () => location.hash === "#my-list";
+  let shown = null, keepY = 0;
+  function tabs() {
+    const u = UI[lang], a = $("#tabAll"), m = $("#tabMine");
+    a.textContent = u.all;
+    m.innerHTML = MARK;
+    m.append(el("span", null, u.mine));
+    if (saved.length) m.append(el("b", null, saved.length));
+    a.setAttribute("aria-current", inMine() ? "false" : "page");
+    m.setAttribute("aria-current", inMine() ? "page" : "false");
+  }
+  function view() {
+    const m = inMine();
+    if (m === shown) return;
+    if (m && shown === false) keepY = scrollY;
+    if (shown !== null) $("#toast").classList.remove("on");
+    shown = m;
+    $("#phrases").hidden = m;
+    $("#mine").hidden = !m;
+    if (m) {
+      deck = null;
+      mine();
+    }
+    tabs();
+    scrollTo(0, m ? 0 : keepY);
+    spy();
+  }
+  const secs = () => [...document.querySelectorAll("#list section")];
+  const barH = () => $(".bar").offsetHeight;
+  function spy() {
+    let id = "";
+    if (!inMine()) for (const s of secs()) {
+      if (s.getBoundingClientRect().top <= barH() + 24) id = s.id;
+      else break;
+    }
+    if ($("#topic").value !== id) $("#topic").value = id;
+  }
+  function goTopic(id) {
+    if (inMine()) {
+      history.pushState(null, "", location.pathname + location.search + "#all");
+      view();
+    }
+    const s = id && document.getElementById(id);
+    scrollTo(0, s ? Math.ceil(s.getBoundingClientRect().top + scrollY - barH()) : 0);
+  }
+  function topics() {
+    const t = $("#topic"), v = t.value;
+    t.textContent = "";
+    t.setAttribute("aria-label", UI[lang].nav);
+    const add = (id, n) => {
+      const o = el("option", null, n);
+      o.value = id;
+      t.append(o);
+    };
+    add("", UI[lang].pick);
+    PHRASES.forEach((s) => add("sec-" + s.id, T(s.t)));
+    t.value = v;
   }
   function render() {
     const u = UI[lang];
@@ -426,6 +561,7 @@
     $("#h1").textContent = u.h1;
     $("#lead").textContent = u.lead;
     $("#lang").value = lang;
+    const at = document.getElementById($("#topic").value), top = at && at.getBoundingClientRect().top;
     $("#demo").textContent = "";
     $("#demo").append(stage(items.where, demo));
     const list = $("#list");
@@ -438,13 +574,13 @@
       list.append(s);
       return ul;
     };
-    sec("mine", u.mine);
     PHRASES.forEach((s) => {
       const ul = sec(s.id, T(s.t));
       s.items.forEach((p) => ul.append(row(p)));
     });
-    mine();
-    nav();
+    topics();
+    tabs();
+    if (inMine()) mine();
     const f = $("#foot");
     f.textContent = "";
     f.append(el("p", null, u.foot));
@@ -453,6 +589,7 @@
     const g = el("a", null, u.ig);
     g.href = "https://www.instagram.com/okaeritrip/";
     f.append(a, g);
+    if (at && !inMine()) scrollBy(0, document.getElementById(at.id).getBoundingClientRect().top - top);
   }
   const demo = { sel: [1], own: "" };
   for (const l in LANGS) {
@@ -475,16 +612,25 @@
     }
     render();
   };
-  $("#showX").onclick = closeShow;
-  document.addEventListener("keydown", (e) => {
-    if ($("#show").hidden) return;
-    if (e.key === "Escape") closeShow();
-    if (e.key === "Tab") {
-      e.preventDefault();
-      $("#showX").focus();
+  $("#topic").onchange = (e) => goTopic(e.target.value);
+  addEventListener("hashchange", view);
+  addEventListener("popstate", view);
+  $("#tabMine").onclick = () => {
+    if (inMine() && deck) {
+      deck = null;
+      mine();
+      scrollTo(0, 0);
     }
-  });
+  };
+  let tick = 0;
+  addEventListener("scroll", () => {
+    if (!tick) tick = requestAnimationFrame(() => {
+      tick = 0;
+      spy();
+    });
+  }, { passive: true });
   render();
+  view();
   window.__test = { items, meaning, frame, label, fullJa, setLang: (l) => {
     lang = l;
   }, LANGS };

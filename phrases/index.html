@@ -14,33 +14,32 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=8a799ef5">
+<link rel="stylesheet" href="style.css?v=c9cf018a">
 <script src="../js/analytics.js"></script>
 </head>
 <body>
-<header class="top">
+<header class="bar"><div class="in">
   <a href="https://okaeritrip.com/" class="logo"><img src="logo.png" width="130" height="26" alt="Okaeri Trip"></a>
-  <span class="lang"><select id="lang" aria-label="Language"></select></span>
-</header>
+  <span class="pick topic"><select id="topic"></select></span>
+  <span class="pick"><select id="lang" aria-label="Language"></select></span>
+</div></header>
 <main>
-  <section class="hero">
-    <h1 id="h1"></h1>
-    <p id="lead"></p>
-    <div id="demo"></div>
-  </section>
-  <nav id="nav"></nav>
-  <div id="list"></div>
+  <div id="phrases">
+    <section class="hero">
+      <h1 id="h1"></h1>
+      <p id="lead"></p>
+      <div id="demo"></div>
+    </section>
+    <div id="list"></div>
+  </div>
+  <section id="mine" hidden></section>
 </main>
 <footer id="foot"></footer>
-<div id="show" role="dialog" aria-modal="true" aria-labelledby="showJa" hidden>
-  <button class="close" id="showX"></button>
-  <p class="ja" id="showJa" lang="ja" data-clarity-mask="true"></p>
-  <p class="meaning" id="showMean" data-clarity-mask="true"></p>
-</div>
+<nav class="tabs"><div class="in"><a id="tabAll" href="#all"></a><a id="tabMine" href="#my-list"></a></div></nav>
 <p id="toast" role="status"></p>
 <noscript>Please turn on JavaScript to use this phrasebook.</noscript>
 <script src="data.js?v=bb0f4e31"></script>
 <script src="romaji.js?v=acea11b2"></script>
-<script src="app.js?v=aff8ad91"></script>
+<script src="app.js?v=0b4eef28"></script>
 </body>
 </html>
