@@ -50,7 +50,7 @@
 <script src="../js/config.js"></script>
 <script>
 (() => {
-const q = new URLSearchParams(location.hash.slice(1)), P = {p: q.get("p") || "", b: q.get("b") || "", n: q.get("n") || "", k: q.get("k") || ""};
+const q = new URLSearchParams(location.hash.slice(1)), P = {p: q.get("p") || "", b: q.get("b") || "", n: q.get("n") || "", k: q.get("k") || ""}, HOME = "https://guide.okaeritrip.com/#/start", fromGuide = q.get("from") === "guide"; // ガイドのサイトから来た人は、保存したらそこへ戻す
 const $ = s => document.querySelector(s), app = $("#app"), esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yen = n => "¥" + Number(n).toLocaleString("ja-JP");
 const ERR = {link: "このリンクは使えません。メールか LINE で届いた、いちばん新しいリンクを開いてください。 / This link doesn't work. Please open the latest link we sent you.", gone: "この予約の記録は残っていません。", ended: "この予約は、もう変更できません。", full: "担当の人数がそろっています。変えるときは、先に「外す」を押してください。", person: "この人は「担当できる人」の表にいません。", notlate: "まだ24時間より前なので、全額返金になります。", early: "確認は、前日の朝10時からです。", "something went wrong": "うまくいきませんでした。ページを開き直しても直らないときは、Claude に知らせてください。 / Something went wrong. Please reload.", notyours: "この予約の担当ではないか、予約が終わっています。 / You're not assigned to this tour."};
@@ -68,9 +68,12 @@ async function act(extra, done, draw){
   catch(e){ j = null; }
   busy = false;
   if(!j){ say("電波が悪いか、うまくつながりませんでした。反映されたかどうか、ページを開き直して確かめてください。 / Connection error. Please reload and check.", true); app.querySelectorAll("button").forEach(b => b.disabled = false); return; }
+  const back = j.ok && extra.act === "save" && !(j.kept && j.kept.length);
+  if(back && fromGuide){ say("保存しました。登録の画面に戻ります… / Saved. Going back…"); location.href = HOME + "/saved"; return; }
   if(j.label || j.days) draw(j); else app.querySelectorAll("button").forEach(b => b.disabled = false);
   if(j.ok && j.kept && j.kept.length) return say("予約が入っている日は、変えていません：" + j.kept.map(d => +d.slice(5, 7) + "/" + +d.slice(8)).join("、") + "。行けないときは、すぐ連絡してください。 / Some days have a booking and were not changed. Please contact us.", true);
   say(j.ok ? done : ERR[j.error] || "うまくいきませんでした：" + j.error, !j.ok);
+  if(back) $("#msg").insertAdjacentHTML("beforeend", ` <a href="${HOME}">登録の画面を見る / Your registration</a>`);
 }
 /* 取り消しは2回押したときだけ進む */
 function sure(btn, text, go){
@@ -127,6 +130,7 @@ function shift(j){
   });
 }
 addEventListener("hashchange", () => location.reload());
+addEventListener("pageshow", e => { if(e.persisted) location.reload(); }); // 「戻る」で前の画面がそのまま出ると、ボタンが押せないままになるため
 const draw = {admin, guide, shift}[P.p];
 if(!draw || !window.CONFIG || !(CONFIG.GAS_URL || CONFIG.STAFF_GAS_URL)){ app.innerHTML = `<p>${esc(ERR.link)}</p>`; return; }
 call({}).then(j => { if(j.ok) draw(j); else app.innerHTML = `<p>${esc(ERR[j.error] || "開けませんでした：" + j.error)}</p>`; })
